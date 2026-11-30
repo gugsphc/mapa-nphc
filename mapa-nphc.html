@@ -214,6 +214,18 @@ aside#info .mundo .chip[disabled]{opacity:.35;cursor:default}
 .seg.lmenu button{border-radius:999px;padding:0 12px;min-height:28px;font-size:13px}
 .seg.lmenu button+button{border-left:1px solid var(--line);border-radius:0}
 .seg.lmenu button:first-child{border-radius:999px 0 0 999px}.seg.lmenu button:last-child{border-radius:0 999px 999px 0}
+.sw.anr.disc{background:repeating-linear-gradient(-45deg,var(--line) 0 3px,transparent 3px 6px);border:1px solid var(--line)}
+.dsc{font-weight:600;color:light-dark(#9a5b00,#e0a64a)}
+ul.preg{margin:4px 0 0;padding-left:18px;font-size:14px}
+.chip.dgrp i{background:linear-gradient(90deg,#5d8fc4 0 33%,#4a7db5 33% 66%,#9cb7d6 66%)}
+.chip.dgrp small{margin-left:4px;opacity:.7}
+.sw.anr{background:var(--line);border-radius:4px}
+details.anat{margin:10px 0 4px;border-top:1px solid var(--line);padding-top:8px}
+details.anat>summary{cursor:pointer;font-weight:600;font-size:15px;list-style:none;display:flex;align-items:center;gap:8px}
+details.anat>summary::-webkit-details-marker{display:none}
+details.anat>summary::before{content:'▸';font-size:11px;opacity:.6;width:10px}
+details.anat[open]>summary::before{content:'▾'}
+details.anat .nc{font-weight:400;font-size:12px;color:var(--mute);margin-left:auto}
 .prims{display:flex;flex-direction:column;gap:6px}
 .prims>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .pmot{font-size:13px}
@@ -237,6 +249,13 @@ aside#info .mbtns .chip[disabled]{opacity:.35;cursor:default}
 .mmsg.err{background:light-dark(#fdecee,#3a1d22)}
 .mmsg.ok{background:light-dark(#eaf6ee,#18301f)}
 .mpos{font-size:11px;color:var(--mute);margin-left:2px}
+.mlib{margin:6px 0 4px;padding:8px 10px 6px;border:1px solid var(--line);border-radius:10px;background:light-dark(#faf8f3,#1d1d1b)}
+.mlib .mlab{margin:0 0 6px}.mlib select{max-width:100%}.mlib .chips{margin:0}
+.msav{font-size:12.5px!important;margin:6px 0 0!important;text-align:left!important}
+.mfile{margin:10px 0;padding:8px 12px 10px;border:1px solid var(--line);border-radius:10px}.mfile .fsub{margin:2px 0 6px}.mfile .sug{margin:0}.mfile .sugact{margin-top:6px}
+.mpend{margin-top:10px;padding:8px 10px;border:1px dashed var(--line);border-radius:10px}
+aside#info.mdrop{outline:2px dashed #c2185b;outline-offset:-6px}
+#mLista{margin:4px 0 10px}#mLista .chip small{margin-left:5px;opacity:.6}
 input.mlink{width:100%;box-sizing:border-box;font:inherit;font-size:12px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);margin-top:8px}
 details.mj{margin-top:12px}
 .lab.sysh.mont{border-color:#d6336c;color:#d6336c}
@@ -389,8 +408,10 @@ pre,.scroll{overflow-x:auto}
 <div class="scroll" style="margin-top:14px"><table id="stab"></table></div>
 <div class="montpg">
 <h3 style="margin-top:26px">Monte o seu sistema</h3>
-<p>Os sistemas acima são os que a literatura descreve. Mas qualquer tarefa concreta, como copiar um desenho, tocar uma melodia de ouvido ou resolver um problema escrito, recruta o seu próprio arranjo de fatores, e decompor a tarefa nos elos que ela exige é o raciocínio central da análise sindrômica. Em <b>Montar um sistema</b>, o encéfalo começa apagado; você escreve a tarefa e acumula, no modelo, os fatores que ela recruta: cada um acende suas áreas e entra na triangulação. Como num programa de desenho, há três ferramentas: <b>pôr ou tirar</b>; <b>consecutivo</b>, uma seta que se arrasta de um fator a outro para que o segundo venha logo depois do primeiro; e <b>simultâneo</b>, um laço que se arrasta de um fator a outro para que fiquem na mesma etapa. Os atalhos são Ctrl + clique (consecutivo), Shift + clique (simultâneo) e Ctrl + Z para desfazer. Marque também o que atua como fundo e o retorno de controle. Dá para começar de um sistema do mapa e adaptá-lo, comparar a sua montagem com um sistema descrito, guardar um link que abre o mesmo sistema em qualquer computador e, justificando cada elo com a fonte, enviá-lo como proposta aos autores do mapa.</p>
+<p>Os sistemas acima são os que a literatura descreve. Mas qualquer tarefa concreta, como copiar um desenho, tocar uma melodia de ouvido ou resolver um problema escrito, recruta o seu próprio arranjo de fatores, e decompor a tarefa nos elos que ela exige é o raciocínio central da análise sindrômica. Em <b>Montar um sistema</b>, o encéfalo começa apagado; você escreve a tarefa e acumula, no modelo, os fatores que ela recruta: cada um acende suas áreas e entra na triangulação. Como num programa de desenho, há três ferramentas: <b>pôr ou tirar</b>; <b>consecutivo</b>, uma seta que se arrasta de um fator a outro para que o segundo venha logo depois do primeiro; e <b>simultâneo</b>, um laço que se arrasta de um fator a outro para que fiquem na mesma etapa. Os atalhos são Ctrl + clique (consecutivo), Shift + clique (simultâneo) e Ctrl + Z para desfazer. Marque também o que atua como fundo e o retorno de controle. Dá para começar de um sistema do mapa e adaptá-lo, comparar a sua montagem com um sistema descrito, mandar um link que abre o mesmo sistema em qualquer computador e, justificando cada elo com a fonte, enviá-lo como proposta aos autores do mapa.</p>
+<p>Dá para montar quantos sistemas quiser, por exemplo um para cada subteste de uma bateria: cada um fica guardado em <b>Meus sistemas</b>, salvo automaticamente <b>só no seu navegador</b>. Nada é publicado: um sistema só chega aos autores do mapa se for enviado como proposta, e só entra entre os sistemas descritos depois de avaliado. Como a lista vive no navegador, ela pode ser <b>baixada num arquivo</b>, com senha se você quiser, para ter uma cópia de segurança, levá-la a outro computador ou mandar a coleção inteira a alguém; abrir o arquivo no mapa traz os sistemas de volta, somando-os aos que já estão na lista.</p>
 <p><button class="chip" id="bMontPg" type="button"><span class="sw mont" style="display:inline-block;width:14px;height:14px"></span>Montar um sistema no modelo</button></p>
+<div id="mLista"></div>
 <p class="note">Um sistema montado não é um sistema validado: ele aparece com o centro em magenta e o rótulo “Seu sistema”, para não se confundir com os sistemas descritos na literatura. Ideia do Prof. Dr. Hansel Soto Hernández.</p>
 </div>
 
@@ -519,8 +540,10 @@ pre,.scroll{overflow-x:auto}
 <p>Esta é a versão <b class="vNum"></b>, de <span class="vData"></span>.</p>
 <p class="recarga"><b>Não está vendo as novidades?</b> O navegador pode estar mostrando uma cópia guardada da página. Aperte <kbd>Ctrl</kbd> + <kbd>F5</kbd> (ou <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd>; no Mac, <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd>) para recarregar. No celular, feche a aba e abra o link de novo.</p>
 <dl class="chg">
+<dt>1.1.1 · 30/11/2026</dt>
+<dd>Sugestões do Prof. Dr. Hansel Soto Hernández. Em <b>montar um sistema</b>, dá para montar quantos sistemas quiser: eles se acumulam em <b>Meus sistemas</b>, salvos automaticamente só no navegador de quem os monta (nada é publicado), e a lista pode ser baixada num arquivo, com senha opcional, e aberta de novo em qualquer computador; um sistema recebido por link entra na lista sem apagar os outros, e a comparação passa a incluir os seus. Na aba <b>Anatomia</b>, as áreas de Brodmann ganham quatro agrupamentos clicáveis: lobos; zonas e regiões na NPHC, na delimitação funcional de Luria, com as regiões de Poliakov que as compõem e as discrepâncias de localização entre os dois (a “TPO”, por exemplo); regiões diversas a partir das neurociências, incluindo as partes opercular, triangular e orbital do giro frontal inferior; e as afasias da classificação neurológica, com a localização clássica aproximada e a correspondência com as formas descritas por Luria. Entre as estruturas profundas, o <b>corpo estriado</b> acende juntos o caudado, o putâmen e o globo pálido, com as páginas de Khomskaya, Poliakov e Luria.</dd>
 <dt>1.1 · 26/11/2026</dt>
-<dd>Novo recurso: <b>montar um sistema</b>, ideia do Prof. Dr. Hansel Soto Hernández. Na aba Sistemas, você escreve uma tarefa qualquer e acumula, clicando nos fatores ou nos campos do encéfalo (que começa apagado), os fatores que ela recruta; cada um acende suas áreas e entra na triangulação. Como num programa de desenho, as ferramentas consecutivo (seta) e simultâneo (laço) ligam os fatores arrastando de um a outro no encéfalo, com atalhos de teclado e Ctrl + Z para desfazer. Dá para marcar o fundo e o retorno de controle, começar de um sistema do mapa, comparar a montagem com os sistemas descritos, guardar um link que abre o mesmo sistema em qualquer computador e, justificando cada elo com a fonte, enviá-lo como proposta pelo canal de sugestões. O menu do modelo foi reorganizado, por sugestão da revisão técnica: <b>Zonas</b> (Poliakov), <b>Modelos</b> (Luria: um botão que abre unidades, fatores e sistemas), <b>Anatomia</b> (Brodmann) e <b>Gradientes</b> (Goldberg), que ganharam aba própria e saíram da legenda dos fatores. Nos sistemas do mapa, o fator de programação passa a aparecer com papéis distintos: etapa inicial, verificação com retorno (agora também na leitura, na compreensão, na memorização direta, no pensamento e na construção) ou fundo (na atenção voluntária, na memorização involuntária, no ditado e na cópia), e quase desaparece nas tarefas automatizadas, segundo um critério explicado na seção dos sistemas. A escrita ganha a variante de escrita espontânea, as fichas dos sistemas passam a indicar os campos primários que cada tarefa recruta, sem desenhá-los (sugestão da revisão técnica), e as páginas do HCF citadas nos sistemas foram conferidas uma a uma.</dd>
+<dd>Novo recurso: <b>montar um sistema</b>, ideia do Prof. Dr. Hansel Soto Hernández. Na aba Sistemas, você escreve uma tarefa qualquer e acumula, clicando nos fatores ou nos campos do encéfalo (que começa apagado), os fatores que ela recruta; cada um acende suas áreas e entra na triangulação. Como num programa de desenho, as ferramentas consecutivo (seta) e simultâneo (laço) ligam os fatores arrastando de um a outro no encéfalo, com atalhos de teclado e Ctrl + Z para desfazer. Dá para marcar o fundo e o retorno de controle, começar de um sistema do mapa, comparar a montagem com os sistemas descritos ou com outros seus, mandar um link que abre o mesmo sistema em qualquer computador e, justificando cada elo com a fonte, enviá-lo como proposta pelo canal de sugestões. O menu do modelo foi reorganizado, por sugestão da revisão técnica: <b>Zonas</b> (Poliakov), <b>Modelos</b> (Luria: um botão que abre unidades, fatores e sistemas), <b>Anatomia</b> (Brodmann) e <b>Gradientes</b> (Goldberg), que ganharam aba própria e saíram da legenda dos fatores. Nos sistemas do mapa, o fator de programação passa a aparecer com papéis distintos: etapa inicial, verificação com retorno (agora também na leitura, na compreensão, na memorização direta, no pensamento e na construção) ou fundo (na atenção voluntária, na memorização involuntária, no ditado e na cópia), e quase desaparece nas tarefas automatizadas, segundo um critério explicado na seção dos sistemas. A escrita ganha a variante de escrita espontânea, as fichas dos sistemas passam a indicar os campos primários que cada tarefa recruta, sem desenhá-los (sugestão da revisão técnica), e as páginas do HCF citadas nos sistemas foram conferidas uma a uma.</dd>
 <dt>1.0.2 · 25/11/2026</dt>
 <dd>Ajustes sugeridos pelo Prof. Dr. Hansel Soto Hernández. Os fatores mnésticos passam a se chamar memória (retenção ou armazenamento) audioverbal e visual, com nota sobre a diferença entre a retenção, que se localiza, e a memória, que é um sistema funcional. Entra um fator novo, memória (retenção ou armazenamento) tátil-espacial, nos campos 5 e 7, marcado como proposta e ponto em aberto, com apoio em Khomskaya (p. 185), no HCF (p. 470) e na literatura atual. A memorização voluntária direta ganha o elo tátil. Na aba Fatores, as notas sobre a memória e a ordem da legenda ficam num botão “Notas importantes”, que abre e fecha. O fator tátil-espacial entra também na escrita e na práxis. A seção sobre Khomskaya passa a ocupar a largura toda, com os sete grupos embaixo. Novo canal de sugestões, que envia a mensagem aos autores. Nos sistemas, as estruturas profundas deixam de ser nomeadas, e cada ficha ganha “Conforme a tarefa”, com as variações que mudam os elos (cópia e escrita automatizada; leitura de relance; séries automatizadas; palavras isoladas; repetição de sons; nomeação pelo tato; cálculo escrito; imitação, posições sem controle visual, ação imaginária e por instrução verbal, na práxis). A construção com blocos ganha a gnose tátil. A ficha de cada sistema descreve também a tarefa de referência. Nova seção sobre a linguagem na construção e na reorganização dos sistemas, a partir do capítulo de Luria e da apresentação da coletânea (2010). Na aba Fatores e na seção sobre fatores, uma nota esclarece que os fatores do mapa são os do adulto, formação tardia da ontogênese (Luria, 2010). Nos gradientes de Goldberg, o córtex pode ser colorido por zonas, unidades ou fatores sem perder o gradiente escolhido; as estações fora dele ficam ocultas e aparecem ao passar o mouse; os números de Brodmann seguem o botão Números. Novo painel de navegação, inspirado no BrainTutor: posição e rotação do encéfalo nos três eixos e giro automático em torno do eixo vertical. A lista das estruturas profundas saiu dos painéis e virou uma seção da página, depois dos três grupos de campos. Na aba Fatores, um bloco novo de propostas em aberto traz o fator analisador-coordenador (cerebelo), a partir de Poliakov, e um espaço para o usuário propor o seu fator, escolhendo campos e estruturas no modelo, indicando a fonte que a embasa (autor, ano e obra) e enviando a proposta pelo canal de sugestões.</dd>
 <dt>1.0.1 · 24/11/2026</dt>
@@ -2858,7 +2881,7 @@ let gradPend = null;
 const rebuildGrad = () => { if (gradPend) return; gradPend = setTimeout(() => { gradPend = null; buildGrad(); drawSys(); }, 120); };
 
 function recolor() {
-  const sel = st.sel, any = sel.size > 0 || st.lit.size > 0 || st.mont;
+  const sel = st.sel, any = sel.size > 0 || st.lit.size > 0 || st.mont, cinza = st.mont || st.anSel;
   const hovF = st.mont && st.hov && st.hov[0] === 'a' ? FA[+st.hov.slice(1)] : null;
   for (const h in H) {
     const { g, L, shade, n } = H[h], c = g.attributes.color.array, cache = {};
@@ -2868,7 +2891,7 @@ function recolor() {
         col = areaColor(b, sel.has(b));
         if (st.hemiPaint) col = b ? mix(hex(h === 'left' ? '#1d5fb8' : '#c2557a'), W, b && AR[b] && AR[b].z === 'P' ? .45 : .12) : MW;
         else if (hovF && FA[b] === hovF && !sel.has(b)) col = mix(col, GREY, .35);
-        else if (any && !sel.has(b)) col = mix(col, GREY, st.mont ? 1 : .86);
+        else if (any && !sel.has(b)) col = mix(col, GREY, cinza ? 1 : .86);
         if (b && st.hov === 'a' + b) col = mix(col, W, .32);
         cache[b] = col;
       }
@@ -2879,7 +2902,7 @@ function recolor() {
   for (const l of labs) l.el.classList.toggle('on', sel.has(l.b) && sel.size < 6);
   for (const D of deep) {
     const on = st.lit.has(D.base); let col = deepColor(D.m);
-    if (any && !on) col = mix(col, GREY, st.mont ? .92 : .7);
+    if (any && !on) col = mix(col, GREY, cinza ? .92 : .7);
     if (st.hov === 'd' + D.base) col = mix(col, W, .3);
     D.mesh.material.color.setRGB(...col);
     D.mesh.material.emissive.setRGB(...(on ? col.map(x => x * .35) : [0, 0, 0]));
@@ -3144,7 +3167,7 @@ const bchips = list => `<div class="chips">${list.filter(b => AR[b]).map(b => `<
 const dchips = list => `<div class="chips">${list.map(k => { const m = META(k); return `<button class="chip" data-d="${k}"><i style="background:${esc(m.cor)}"></i>${esc(m.nuc || m.n)}</button>`; }).join('')}</div>`;
 const deepBases = () => [...new Set(deep.map(D => D.base))];
 function clearSys() { if (st.sys) { st.sys = null; drawSys(); } }
-function setSel(areas, lit, gs, grd) { st.prop = false; st.mont = false; st.grd = grd || null; st.hemiPaint = false; st.sel = new Set(areas); st.lit = new Set(lit || []); st.gsel = new Set(gs || []); recolor(); if (gnodes.length) applyGrad(); }
+function setSel(areas, lit, gs, grd) { st.prop = false; st.mont = false; st.anSel = false; st.grd = grd || null; st.hemiPaint = false; st.sel = new Set(areas); st.lit = new Set(lit || []); st.gsel = new Set(gs || []); recolor(); if (gnodes.length) applyGrad(); }
 const back = '<button class="back" data-back>← legenda</button>';
 const ensureVisible = base => { const g = META(base).grp; if (!st.groups.has(g)) { st.groups.add(g); syncGroups(); applyVis(); } };
 
@@ -3183,7 +3206,8 @@ function showMode() {
         .concat(sec.subs.flatMap(x => [`<p class="fsub">${esc(x.t)}</p>`].concat(x.fs.map(f => fbtn(f, si > 0)), x.nota ? [`<p class="note" style="margin:2px 0 6px 34px">${esc(x.nota)}</p>`] : [])),
           sec.letra === 'P' ? [`<p class="fsub">Sua proposta</p>`, `<button class="lg" data-prop="1" title="Escolher campos e estruturas no modelo e propor um fator"><span class="sw prop"></span><span>${PROP.nome ? esc(PROP.nome) : 'Propor um fator'}<small>${PROP.areas.length + PROP.deep.length ? esc(propResumo()) : 'escolha os campos e as estruturas no modelo e envie a proposta'}</small></span></button>`] : [])));
   } else {
-    h = '<h3>Anatomia</h3><p class="note">Áreas de Brodmann em cores arbitrárias; estruturas profundas em cores anatômicas. Os números marcam o centro de cada área.</p>';
+    h = '<h3>Anatomia</h3><p class="note">Áreas de Brodmann em cores arbitrárias; estruturas profundas em cores anatômicas. Os números marcam o centro de cada área.</p><p class="note">Abaixo, as mesmas áreas agrupadas de quatro modos. Clique numa região para acendê-la e compará-la com as outras delimitações: a “TPO”, por exemplo, não tem a mesma extensão em Poliakov, em Luria e nas neurociências.</p>'
+      + ANAT.map((G, g) => `<details class="anat" data-ank="${G.k}"${(st.anOpen || { nphc: true })[G.k] ? ' open' : ''}><summary>${esc(G.t)}<span class="nc">${G.it.length}</span></summary><p class="note">${esc(G.d)}</p><div class="legend">${G.it.map((R, i) => `<button class="lg" data-anr="${g}:${i}"><span class="sw anr${R.disc ? ' disc' : ''}"></span><span>${esc(R.n)}<small>${R.a.join(', ')}${R.disc ? ' · <b class="dsc">discrepância em Poliakov</b>' : ''}</small></span></button>`).join('')}</div></details>`).join('');
   }
   info.innerHTML = h + `<div class="legend">${items.join('')}</div>` +
     `<p class="note" style="margin-top:14px">Arraste para girar, use a roda ou a pinça para aproximar. <b>Inflar</b> abre os sulcos do córtex. Com um só hemisfério, as estruturas medianas aparecem em corte sagital.</p>`;
@@ -3369,15 +3393,23 @@ function showDeep(base) {
   <div class="chips">${m.u ? uchipD(m) : uchip(0)}</div>${ulig(m)}
   <dl class="f"><dt>${m.grp === 'comiss' ? 'Anatomia' : 'Em Poliakov'}</dt><dd>${esc(m.d)}</dd>${m.k && m.k !== '—' ? `<dt>Clínica e função</dt><dd>${esc(m.k)}</dd>` : ''}${m.kh ? `<dt>Em Khomskaya (2003)</dt><dd>${esc(m.kh)}</dd>` : ''}
   ${m.areas && m.areas.length ? `<dt>Campos corticais ligados</dt><dd>${bchips(m.areas)}</dd>` : ''}</dl>
+  ${Object.entries(DSG).filter(([k, G]) => G.parts.includes(base)).map(([k, G]) => `<p class="note" style="margin-top:10px">Faz parte do <button class="chip" data-dg="${k}">${esc(G.n.toLowerCase())}</button>, com ${G.parts.filter(p => p !== base).map(p => esc(META(p).n.toLowerCase())).join(' e ')}.</p>`).join('')}
   <button class="chip" data-focus="${base}" style="margin-top:10px">Aproximar</button>`;
 }
-info.addEventListener('toggle', e => { if (!e.target.matches) return; if (e.target.matches('details.mj')) st.mjOpen = e.target.open; else if (e.target.matches('details.nsys')) st.notasSys = e.target.open; else if (e.target.matches('details.notas')) st.notas = e.target.open; }, true);
+info.addEventListener('toggle', e => { if (!e.target.matches) return; if (e.target.matches('details.anat')) { st.anOpen = Object.assign({ nphc: true }, st.anOpen); st.anOpen[e.target.dataset.ank] = e.target.open; return; } if (e.target.matches('details.mj')) st.mjOpen = e.target.open; else if (e.target.matches('details.nsys')) st.notasSys = e.target.open; else if (e.target.matches('details.notas')) st.notas = e.target.open; }, true);
 info.addEventListener('input', e => { if (!st.mont) return; const t = e.target;
   if (t.id === 'mTarefa') { MONT.tarefa = t.value; montSalvar(); clearTimeout(montTimer); montTimer = setTimeout(drawSys, 300); }
   else if (t.id === 'mDesc') { MONT.desc = t.value; montSalvar(); }
-  else if (t.dataset.mj) { MONT.just[t.dataset.mj] = t.value; montSalvar(); } });
+  else if (t.dataset.mj) { MONT.just[t.dataset.mj] = t.value; montSalvar(); }
+  else if (t.id === 'mSenha') montSenha = t.value; });
+info.addEventListener('change', e => { if (st.mont && e.target.id === 'mArq') { const f = e.target.files && e.target.files[0]; e.target.value = ''; montImportar(f); } });
+info.addEventListener('keydown', e => { if (st.mont && e.key === 'Enter' && e.target.id === 'mSenhaAbrir') { e.preventDefault(); montAbrirCifrado(); } });
+info.addEventListener('dragover', e => { if (st.mont && e.dataTransfer && [...e.dataTransfer.types].includes('Files')) { e.preventDefault(); info.classList.add('mdrop'); } });
+info.addEventListener('dragleave', e => { if (e.target === info) info.classList.remove('mdrop'); });
+info.addEventListener('drop', e => { info.classList.remove('mdrop'); if (!st.mont || !e.dataTransfer || !e.dataTransfer.files.length) return; e.preventDefault(); montImportar(e.dataTransfer.files[0]); });
 info.addEventListener('change', e => { if (!st.mont) return; const t = e.target, d = t.dataset, v = t.value; if (t.tagName !== 'SELECT') return;
   if ('mcmp' in d) { st.mcmp = v || null; montRender(); return; }
+  if ('mlib' in d) { if (v && v !== montAtual) montAbrir(v); return; }
   if ('mbase' in d) { if (v) montBase(v); return; }
   if (!v && !('mciclo' in d)) return;
   montSnap();
@@ -3390,11 +3422,20 @@ info.addEventListener('change', e => { if (!st.mont) return; const t = e.target,
 function montClick(t, d, ev) {
   if (d.mont) { st.mmsg = null; showMont(); return true; }
   if (d.mver) { const [s, i] = d.mver.split(':'); st.var = +i >= 0 ? { s, i: +i } : null; showSystem(s); return true; }
+  if (d.mabrir) { if (st.prop) propSair(); if (d.mabrir === montAtual) { st.mmsg = null; showMont(); } else montAbrir(d.mabrir); return true; }
   if (!st.mont) return false;
   const E = MONT.etapas; let mudou = true;
   if (d.mtool) { st.mtool = d.mtool; montRender(); return true; }
   if (d.mf) { montUsar(d.mf, ev); return true; }
   if ('mundo' in d) { montUndo(false); return true; }
+  if ('mnovo' in d) { montNovo(); return true; }
+  if ('mdup' in d) { montDuplicar(); return true; }
+  if ('mapagar' in d) { montApagar(); return true; }
+  if ('mrest' in d) { montRecuperar(); return true; }
+  if ('mbaixar' in d) { montBaixar(); return true; }
+  if ('marq' in d) { const i = $('#mArq'); if (i) i.click(); return true; }
+  if ('mdecif' in d) { montAbrirCifrado(); return true; }
+  if ('mcanc' in d) { st.mpend = null; st.mmsg = null; montRender(); return true; }
   if ('mredo' in d) { montUndo(true); return true; }
   if (d.metx || d.mup || d.mdown || d.mdel || d.mrel || d.mfx || 'mseq' in d || 'mlimpar' in d) montSnap();
   if (d.metx) { const [i, f] = d.metx.split(':'); E[+i].f = E[+i].f.filter(k => k !== f); }
@@ -3418,6 +3459,8 @@ info.addEventListener('input', e => { if (!st.prop) return; const campo = { prNo
 info.addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return; const d = t.dataset;
   if (montClick(t, d, e)) return;
+  if (d.anr) { const [g, i] = d.anr.split(':').map(Number); showAnat(g, i); return; }
+  if (d.dg) { showDeepGroup(d.dg); return; }
   if (d.gm) { if (st.gtab) setGcol(d.gm); else setMode(d.gm); return; }
   if (d.prop) { showProposal(); return; }
   if (d.var != null && st.sys) { const k = +d.var; st.var = k < 0 ? null : { s: st.sys, i: k }; const sc = info.scrollTop; showSystem(st.sys); info.scrollTop = sc; return; }
@@ -3498,8 +3541,34 @@ function montFix(M) {
   M.fundo = [...new Set(M.fundo.filter(f => ok.has(f)))];
   if (!(Number.isInteger(M.ciclo) && M.ciclo >= 1 && M.ciclo < M.etapas.length)) M.ciclo = null;
 }
-const MONT = (() => { let o = null; try { o = JSON.parse(localStorage.getItem('nphc-sistema')); } catch (e) {} return montNorm(o); })();
-let montPrev = null, montTimer = null;
+/* acervo: vários sistemas guardados no navegador (localStorage 'nphc-sistemas'); MONT é o sistema aberto */
+const LIBK = 'nphc-sistemas';
+const montId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const montCampos = M => ({ tarefa: M.tarefa, desc: M.desc, fs: M.fs, etapas: M.etapas, fundo: M.fundo, ciclo: M.ciclo, just: M.just });
+const montVazio = M => !String(M.tarefa || '').trim() && !String(M.desc || '').trim() && !(M.fs || []).length;
+const montNome = M => String(M.tarefa || '').trim() || 'Sistema sem nome';
+const montEntrada = (o, origem) => Object.assign(JSON.parse(JSON.stringify(montCampos(montNorm(o)))),
+  { id: String(o && o.id || montId()), criado: +(o && o.criado) || Date.now(), alterado: +(o && o.alterado) || Date.now(), origem: String(o && o.origem || origem || '') });
+const LIB = (() => {
+  let o = null; try { o = JSON.parse(localStorage.getItem(LIBK)); } catch (e) {}
+  if (o && Array.isArray(o.lista)) return { lista: o.lista.filter(x => x && typeof x === 'object').map(x => montEntrada(x)), atual: o.atual };
+  let v = null; try { v = JSON.parse(localStorage.getItem('nphc-sistema')); } catch (e) {}   /* versão anterior: um sistema só */
+  return { lista: v && !montVazio(montNorm(v)) ? [montEntrada(v)] : [], atual: null };
+})();
+const montAchar = id => LIB.lista.find(x => x.id === id);
+const MONT = montNorm(null);
+let montAtual = null;
+{ const E = montAchar(LIB.atual) || LIB.lista[LIB.lista.length - 1]; if (E) { Object.assign(MONT, montNorm(E)); montAtual = E.id; } else montAtual = montId(); }
+function montLibGravar() { try { localStorage.setItem(LIBK, JSON.stringify({ v: 1, atual: montAtual, lista: LIB.lista })); } catch (e) {} montListaPg(); montPatch(); }
+/* enquanto se digita, atualiza contagens e nome no painel sem redesenhá-lo */
+function montPatch() {
+  if (!st.mont || st.sys !== MONTK) return; const n = LIB.lista.length, salvo = montAchar(montAtual);
+  const sm = info.querySelector('.mlib .mlab small'); if (sm) sm.textContent = `(${n} ${n === 1 ? 'guardado' : 'guardados'} neste navegador)`;
+  const bb = info.querySelector('[data-mbaixar]'); if (bb) bb.textContent = `Baixar meus sistemas (${n})`;
+  const op = info.querySelector('[data-mlib]'); if (op && op.selectedOptions[0] && salvo) op.selectedOptions[0].textContent = `${montNome(MONT)} · ${MONT.fs.length} ${MONT.fs.length === 1 ? 'fator' : 'fatores'}`;
+  const sv = info.querySelector('.msav'); if (sv && salvo && !sv.dataset.ok) { sv.dataset.ok = 1; if (/^Será/.test(sv.textContent)) sv.textContent = 'Salvo automaticamente neste navegador.'; }
+}
+let montPrev = null, montTimer = null, montLixo = null, montSenha = '';
 const montHist = [], montRedo = [];
 /* guarda o estado antes de cada mudança (Ctrl + Z) */
 function montSnap() { const s = JSON.stringify(MONT); if (montHist[montHist.length - 1] !== s) { montHist.push(s); if (montHist.length > 80) montHist.shift(); } montRedo.length = 0; }
@@ -3515,14 +3584,114 @@ document.addEventListener('keydown', e => {
   if (e.target.closest && e.target.closest('input, textarea, select')) return;
   e.preventDefault(); montUndo(k === 'y' || e.shiftKey);
 });
-const montSalvar = () => { montFix(MONT); st.mlink = null; try { localStorage.setItem('nphc-sistema', JSON.stringify(MONT)); } catch (e) {} };
+const montSalvar = () => {
+  montFix(MONT); st.mlink = null;
+  let E = montAchar(montAtual);
+  if (!E) { if (montVazio(MONT)) return; E = { id: montAtual, criado: Date.now(), origem: '' }; LIB.lista.push(E); }
+  Object.assign(E, JSON.parse(JSON.stringify(montCampos(MONT))), { alterado: Date.now() }); montLibGravar();
+};
+/* ao sair de um sistema que ficou em branco, ele some da lista */
+function montTirarVazio() { const E = montAchar(montAtual); if (E && montVazio(E)) LIB.lista = LIB.lista.filter(x => x !== E); }
+function montTrocar(id, M) {
+  montTirarVazio(); montAtual = id; Object.assign(MONT, montNorm(M || montAchar(id) || {}));
+  montHist.length = 0; montRedo.length = 0; montPrev = null; st.mcmp = null; st.mlink = null; st.mpend = null; montLibGravar();
+}
+function montAbrir(id, msg) { if (!montAchar(id)) return; montTrocar(id); st.mmsg = msg || null; showMont(); }
+function montNovo() {
+  if (montVazio(MONT)) { st.mmsg = { t: 'Este já é um sistema novo, em branco.', c: '' }; montRender(); $('#mTarefa') && $('#mTarefa').focus(); return; }
+  montTrocar(montId(), {}); st.mmsg = { t: 'Sistema novo, em branco. O anterior continua guardado em Meus sistemas.', c: 'ok' }; showMont(); $('#mTarefa') && $('#mTarefa').focus();
+}
+function montDuplicar() {
+  if (montVazio(MONT)) { st.mmsg = { t: 'Não há nada para duplicar ainda.', c: '' }; montRender(); return; }
+  const E = montEntrada(Object.assign({}, montCampos(MONT), { id: montId(), criado: Date.now(), alterado: Date.now(), tarefa: (montNome(MONT) + ' (cópia)').slice(0, 160) }));
+  montTirarVazio(); LIB.lista.push(E); montAbrir(E.id, { t: 'Cópia criada e aberta. O original continua guardado.', c: 'ok' });
+}
+function montApagar() {
+  const E = montAchar(montAtual);
+  if (!E) { Object.assign(MONT, montNorm({})); montHist.length = 0; st.mmsg = { t: 'O sistema em branco foi limpo.', c: '' }; montRender(); return; }
+  montLixo = { E, i: LIB.lista.indexOf(E) }; LIB.lista = LIB.lista.filter(x => x !== E);
+  const prox = LIB.lista.slice().sort((x, y) => y.alterado - x.alterado)[0];
+  montTrocar(prox ? prox.id : montId(), prox || {});
+  st.mmsg = { t: `“${montNome(E)}” foi apagado.`, c: 'ok', rest: true }; showMont();
+}
+function montRecuperar() {
+  if (!montLixo) return; const { E, i } = montLixo; montLixo = null;
+  LIB.lista.splice(Math.min(i, LIB.lista.length), 0, E); montAbrir(E.id, { t: `“${montNome(E)}” foi recuperado.`, c: 'ok' });
+}
+/* guarda um sistema que chegou de fora (link ou arquivo), sem duplicar um igual que já esteja na lista */
+function montReceber(o, origem) {
+  const M = montNorm(o), k = JSON.stringify(montCampos(M));
+  const igual = LIB.lista.find(x => JSON.stringify(montCampos(montNorm(x))) === k); if (igual) return { id: igual.id, novo: false };
+  const E = montEntrada(Object.assign({}, o, { id: montAchar(o && o.id) ? montId() : (o && o.id) || montId(), origem }));
+  LIB.lista.push(E); return { id: E.id, novo: true };
+}
+const montOrd = () => LIB.lista.slice().sort((x, y) => montNome(x).localeCompare(montNome(y), 'pt', { sensitivity: 'base' }));
+const montData = t => { try { return new Date(t).toLocaleDateString('pt-BR'); } catch (e) { return ''; } };
+/* lista dos sistemas guardados, também na página */
+function montListaPg() {
+  const el = document.getElementById('mLista'); if (!el) return;
+  const L = montOrd();
+  el.innerHTML = L.length ? `<p class="note">Guardados neste navegador (${L.length}):</p><div class="chips">${L.map(E => `<button class="chip" data-mabrir="${esc(E.id)}" title="Alterado em ${montData(E.alterado)}${E.origem === 'link' ? ' · recebido por link' : E.origem === 'arquivo' ? ' · aberto de um arquivo' : ''}"><span class="sw mont" style="display:inline-block;width:11px;height:11px"></span>${esc(montNome(E))}<small class="mpos">${E.fs.length}</small></button>`).join('')}</div>` : '';
+}
+/* arquivo dos sistemas: cópia de segurança, outro computador, coleção para mandar a alguém; senha opcional (AES-GCM, chave por PBKDF2) */
+const u8b64 = u => { let s = ''; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); };
+const b64u8 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function montChave(senha, salt, iter) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(senha), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+async function montCifrar(txt, senha) {
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)), iter = 310000;
+  const c = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await montChave(senha, salt, iter), new TextEncoder().encode(txt));
+  return { alg: 'AES-GCM', kdf: 'PBKDF2-SHA-256', iter, salt: u8b64(salt), iv: u8b64(iv), dados: u8b64(new Uint8Array(c)) };
+}
+async function montDecifrar(p, senha) {
+  const k = await montChave(senha, b64u8(p.salt), +p.iter || 310000);
+  return new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64u8(p.iv) }, k, b64u8(p.dados)));
+}
+async function montBaixar() {
+  montSalvar();
+  const L = montOrd(); if (!L.length) { st.mmsg = { t: 'Ainda não há sistemas guardados para baixar.', c: '' }; montRender(); return; }
+  const sist = L.map(E => Object.assign({ id: E.id, criado: E.criado, alterado: E.alterado, origem: E.origem }, montCampos(montNorm(E))));
+  const arq = { formato: 'mapa-nphc-sistemas', versao: 1, mapa: ((document.querySelector('.vNum') || {}).textContent || '').trim(), exportado: new Date().toISOString(), n: sist.length };
+  if (montSenha) {
+    if (!(window.crypto && crypto.subtle)) { st.mmsg = { t: 'Este navegador não permite proteger o arquivo com senha aqui. Apague a senha para baixar sem ela.', c: 'err' }; montRender(); return; }
+    arq.protegido = await montCifrar(JSON.stringify(sist), montSenha);
+  } else arq.sistemas = sist;
+  const d = new Date(), nome = `meus-sistemas-nphc-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}.json`;
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(arq, null, 1)], { type: 'application/json' })); a.download = nome;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 3000);
+  st.mmsg = { t: `Arquivo ${nome} baixado, com ${sist.length} ${sist.length === 1 ? 'sistema' : 'sistemas'}${montSenha ? ', protegido por senha' : ''}. Guarde-o numa pasta do computador; para trazer os sistemas de volta, use Abrir arquivo.`, c: 'ok' }; montRender();
+}
+async function montImportar(file) {
+  if (!file) return;
+  let o = null; try { o = JSON.parse(await file.text()); } catch (e) {}
+  if (!o || typeof o !== 'object') { st.mmsg = { t: `${file.name} não é um arquivo de sistemas do mapa.`, c: 'err' }; montRender(); return; }
+  if (o.protegido) { st.mpend = { p: o.protegido, nome: file.name, n: o.n }; st.mmsg = { t: `${file.name} tem senha. Digite-a abaixo, em Abrir.`, c: '' }; montRender(); const i = $('#mSenhaAbrir'); if (i) { i.focus(); i.scrollIntoView({ block: 'center' }); } return; }
+  montJuntar(Array.isArray(o.sistemas) ? o.sistemas : Array.isArray(o) ? o : [o], file.name);
+}
+async function montAbrirCifrado() {
+  const P = st.mpend, i = $('#mSenhaAbrir'); if (!P || !i) return;
+  if (!(window.crypto && crypto.subtle)) { st.mmsg = { t: 'Este navegador não consegue abrir arquivos com senha aqui. Tente no endereço do site.', c: 'err' }; montRender(); return; }
+  let L = null; try { L = JSON.parse(await montDecifrar(P.p, i.value)); } catch (e) {}
+  if (!Array.isArray(L)) { st.mmsg = { t: 'Senha incorreta (ou arquivo danificado).', c: 'err' }; montRender(); const j = $('#mSenhaAbrir'); if (j) j.focus(); return; }
+  st.mpend = null; montJuntar(L, P.nome);
+}
+function montJuntar(L, nome) {
+  let novos = 0, iguais = 0, prim = null;
+  for (const x of L) { if (!x || typeof x !== 'object' || montVazio(montNorm(x))) continue; const r = montReceber(x, 'arquivo'); if (r.novo) { novos++; prim = prim || r.id; } else iguais++; }
+  montLibGravar();
+  if (!novos && !iguais) { st.mmsg = { t: `Nenhum sistema encontrado em ${nome}.`, c: 'err' }; montRender(); return; }
+  const t = `De ${nome}: ${novos ? `${novos} ${novos === 1 ? 'sistema novo guardado' : 'sistemas novos guardados'} em Meus sistemas` : 'nenhum sistema novo'}${iguais ? `; ${iguais} já ${iguais === 1 ? 'estava guardado' : 'estavam guardados'}` : ''}.`;
+  if (prim && montVazio(MONT)) montAbrir(prim, { t, c: 'ok' }); else { st.mmsg = { t, c: 'ok' }; montRender(); }
+}
 const montSemLugar = () => MONT.fs.filter(f => !MONT.fundo.includes(f) && !MONT.etapas.some(e => e.f.includes(f)));
-function montS() {
-  return { nome: MONT.tarefa.trim() || 'Sistema sem nome', mont: true,
-    etapas: MONT.etapas.map((e, i) => ({ f: e.f.slice(), rel: e.rel, n: 'Etapa ' + (i + 1) })),
-    fundo: MONT.fundo.length ? MONT.fundo.map(f => ({ f, n: 'durante todo o curso' })) : null,
-    ciclo: MONT.ciclo ? { para: MONT.ciclo - 1, n: '' } : null,
-    links: MONT.fs.map(f => ({ f, papel: (MONT.just[f] || '').trim() || 'Elo escolhido na montagem.', q: '' })) };
+function montS(M = MONT) {
+  return { nome: montNome(M), mont: true,
+    etapas: M.etapas.map((e, i) => ({ f: e.f.slice(), rel: e.rel, n: 'Etapa ' + (i + 1) })),
+    fundo: M.fundo.length ? M.fundo.map(f => ({ f, n: 'durante todo o curso' })) : null,
+    ciclo: M.ciclo ? { para: M.ciclo - 1, n: '' } : null,
+    links: M.fs.map(f => ({ f, papel: (M.just[f] || '').trim() || 'Elo escolhido na montagem.', q: '' })) };
 }
 const montOrgTxt = S => [(S.etapas || []).map((e, i) => `etapa ${i + 1}: ${e.f.map(f => FAT[f].curto).join(e.rel === 'alt' ? ' ou ' : ' + ')}`).join(' → '),
   S.fundo ? 'durante todo o curso: ' + S.fundo.map(x => FAT[x.f].curto).join(', ') : '', S.ciclo ? `retorno da etapa ${S.etapas.length} à etapa ${S.ciclo.para + 1}` : ''].filter(Boolean).join(' · ');
@@ -3587,22 +3756,25 @@ function montJoin(a, b) {
   st.mmsg = { t: `${FAT[a].curto} e ${FAT[b].curto} agora são simultâneos, na etapa ${n}.`, c: 'ok' }; montRender();
 }
 function montRef(k) {
+  if (String(k).startsWith('meu:')) { const id = String(k).slice(4), E = montAchar(id); if (!E || id === montAtual) return null; return Object.assign(montS(montNorm(E)), { rotulo: 'Meu sistema · ' + montNome(E), mid: id }); }
   const [s, i] = String(k).split(':'); if (!SYS[s]) return null;
   const R = sysVar(s, i == null ? -1 : +i), V = i == null ? null : SYS[s].variantes[+i];
   return Object.assign({}, R, { rotulo: SYS[s].nome + ' · ' + (V ? V.n : (SYS[s].tarefa || 'tarefa de referência')), key: s, vi: i == null ? -1 : +i });
 }
+const montMeusOpts = sel => { const L = montOrd().filter(E => E.id !== montAtual); return L.length ? `<optgroup label="Meus sistemas">${L.map(E => `<option value="meu:${esc(E.id)}"${sel === 'meu:' + E.id ? ' selected' : ''}>${esc(montNome(E))}</option>`).join('')}</optgroup><optgroup label="Sistemas do mapa">` : ''; };
 const montRefOpts = sel => Object.keys(SYS).flatMap(s => [[s, SYS[s].nome + (SYS[s].tarefa ? ' · ' + SYS[s].tarefa : '')]]
   .concat((SYS[s].variantes || []).map((v, i) => [s + ':' + i, SYS[s].nome + ' · ' + v.n])))
   .map(([v, t]) => `<option value="${v}"${sel === v ? ' selected' : ''}>${esc(t)}</option>`).join('');
 function montBase(k) {
   const R = montRef(k); if (!R) return;
+  const novo = !montVazio(MONT); if (novo) montTrocar(montId(), {});
   montSnap(); montPrev = JSON.parse(JSON.stringify(MONT));
   const fs = [...new Set(R.links.map(l => l.f))].filter(f => MPAL.includes(f)), fora = R.links.map(l => l.f).filter(f => !MPAL.includes(f));
   const just = {}; for (const l of R.links) if (MPAL.includes(l.f)) just[l.f] = `${l.papel} (conforme o mapa: ${R.ref}${R._var ? '; ' + R._var.ref : ''})`;
   Object.assign(MONT, { tarefa: MONT.tarefa.trim() ? MONT.tarefa : R.rotulo, fs, just,
     etapas: (R.etapas || []).map(e => ({ f: e.f.slice(), rel: e.rel === 'alt' ? 'alt' : 'sim' })),
     fundo: (R.fundo || []).map(x => x.f), ciclo: R.ciclo ? R.ciclo.para + 1 : null });
-  montSalvar(); st.mmsg = { t: `Montagem substituída pelo sistema do mapa (${R.rotulo}). Agora você pode alterá-lo para a sua tarefa.` + (fora.length ? ` Ficaram de fora fatores sem ponto no córtex: ${fora.map(f => FAT[f].curto).join(', ')}.` : ''), c: 'ok', undo: true };
+  montSalvar(); st.mmsg = { t: `${novo ? 'Sistema novo, a partir' : 'Montagem preenchida a partir'} do sistema do mapa (${R.rotulo}). Agora você pode alterá-lo para a sua tarefa.${novo ? ' O sistema que estava aberto continua guardado.' : ''}` + (fora.length ? ` Ficaram de fora fatores sem ponto no córtex: ${fora.map(f => FAT[f].curto).join(', ')}.` : ''), c: 'ok', undo: !novo };
   montRender();
 }
 const b64e = s => btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -3611,11 +3783,11 @@ const montLink = () => SITE + '#sistema=' + b64e(JSON.stringify({ tarefa: MONT.t
 function montHash() {
   const m = /[#&]sistema=([A-Za-z0-9_-]+)/.exec(location.hash); if (!m) return false;
   let o = null; try { o = JSON.parse(b64d(m[1])); } catch (e) { return false; }
-  montSnap(); if (MONT.fs.length) { montPrev = JSON.parse(JSON.stringify(MONT)); try { localStorage.setItem('nphc-sistema-anterior', JSON.stringify(MONT)); } catch (e) {} }
-  Object.assign(MONT, montNorm(o)); montSalvar();
-  st.mmsg = { t: 'Sistema aberto a partir de um link.' + (montPrev ? ' A sua montagem anterior foi guardada: Ctrl + Z a traz de volta.' : ''), c: 'ok', undo: !!montPrev };
+  if (!o || typeof o !== 'object' || montVazio(montNorm(o))) return false;
+  const R = montReceber(o, 'link'); montLibGravar();
   try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
-  showMont(); view.scrollIntoView({ behavior: 'smooth', block: 'center' }); return true;
+  montAbrir(R.id, { t: R.novo ? `Sistema recebido por link e guardado em Meus sistemas, junto dos seus${LIB.lista.length > 1 ? ` (agora são ${LIB.lista.length})` : ''}.` : 'Este sistema já estava em Meus sistemas: abri o que estava guardado.', c: 'ok' });
+  view.scrollIntoView({ behavior: 'smooth', block: 'center' }); return true;
 }
 function montEnviar() {
   const nome = f => FAT[f].curto;
@@ -3631,7 +3803,8 @@ function montEnviar() {
 }
 function montCmpHtml() {
   const R = st.mcmp ? montRef(st.mcmp) : null;
-  let h = `<label class="mlab"><span>Comparar com um sistema do mapa</span><select data-mcmp><option value="">escolha um sistema…</option>${montRefOpts(st.mcmp)}</select></label>`;
+  const meus = montMeusOpts(st.mcmp);
+  let h = `<label class="mlab"><span>Comparar com um sistema do mapa${meus ? ' ou com outro seu' : ''}</span><select data-mcmp><option value="">escolha um sistema…</option>${meus}${montRefOpts(st.mcmp)}${meus ? '</optgroup>' : ''}</select></label>`;
   if (!R) return h;
   const pos = S => { const o = {}; (S.etapas || []).forEach((e, i) => e.f.forEach(f => { (o[f] = o[f] || []).push(String(i + 1)); })); (S.fundo || []).forEach(x => { (o[x.f] = o[x.f] || []).push('fundo'); }); return o; };
   const pm = pos(montS()), pr = pos(R), A = new Set(MONT.fs), B = new Set(R.links.map(l => l.f));
@@ -3641,7 +3814,8 @@ function montCmpHtml() {
   h += `<div class="mcmp"><p class="note">Em comum (${com.length})${com.length ? ', com a etapa no seu e no do mapa' : ''}</p><div class="chips">${com.map(f => sp(f, `seu: ${onde(pm, f)} · mapa: ${onde(pr, f)}`)).join('') || '<span class="note">nenhum</span>'}</div>
   <p class="note">Só no seu (${so.length})</p><div class="chips">${so.map(f => sp(f)).join('') || '<span class="note">nenhum</span>'}</div>
   <p class="note">Só no do mapa (${mapa.length})${mapa.some(f => MPAL.includes(f)) ? ': clique para pôr no seu' : ''}</p><div class="chips">${mapa.map(f => MPAL.includes(f) ? `<button class="chip" data-mf="${f}" title="Pôr no seu sistema"><i style="background:${FAT[f].cor}"></i>${esc(FAT[f].curto)} +</button>` : sp(f)).join('') || '<span class="note">nenhum</span>'}</div>
-  <p class="note">A comparação mostra os elos e a etapa de cada um; os papéis e as fontes estão na ficha do sistema do mapa.</p><div class="chips"><button class="chip" data-mver="${R.key}:${R.vi}" title="${esc(R.rotulo)}">Abrir o sistema do mapa</button></div></div>`;
+  ${R.mid ? `<p class="note">A comparação mostra os elos e a etapa de cada um.</p><div class="chips"><button class="chip" data-mabrir="${esc(R.mid)}">Abrir este sistema meu</button></div></div>`
+    : `<p class="note">A comparação mostra os elos e a etapa de cada um; os papéis e as fontes estão na ficha do sistema do mapa.</p><div class="chips"><button class="chip" data-mver="${R.key}:${R.vi}" title="${esc(R.rotulo)}">Abrir o sistema do mapa</button></div></div>`}`;
   return h;
 }
 function montRender() { if (st.sys !== MONTK) return; const sc = info.scrollTop; showMont(); info.scrollTop = sc; }
@@ -3659,8 +3833,13 @@ function showMont() {
   const etapas = E.map((e, i) => `<li><div class="mhead"><b>Etapa ${i + 1}</b><span class="mbtns"><button class="chip" data-mup="${i}" title="Subir" ${i ? '' : 'disabled'}>↑</button><button class="chip" data-mdown="${i}" title="Descer" ${i < m - 1 ? '' : 'disabled'}>↓</button><button class="chip" data-mdel="${i}" title="Apagar a etapa">apagar</button></span></div>
     <div class="chips">${e.f.map(f => fc(f, `data-metx="${i}:${f}"`, ' ×')).join(e.rel === 'alt' ? '<span class="rel">ou</span>' : '<span class="rel">+</span>')}${addSel(`data-madd="${i}"`, e.f, '+ fator nesta etapa')}</div>
     ${e.f.length > 1 ? `<div class="seg mini">${['sim', 'alt'].map(v => `<button data-mrel="${i}" data-rv="${v}" aria-pressed="${e.rel === v}">${v === 'sim' ? 'simultâneos' : 'alternativos'}</button>`).join('')}</div>` : ''}</li>`).join('');
-  const msg = st.mmsg ? `<p class="mmsg ${st.mmsg.c || ''}" role="status">${esc(st.mmsg.t)}${st.mmsg.undo && montHist.length ? ' <button class="chip" data-mundo>Desfazer</button>' : ''}</p>` : '';
+  const msg = st.mmsg ? `<p class="mmsg ${st.mmsg.c || ''}" role="status">${esc(st.mmsg.t)}${st.mmsg.undo && montHist.length ? ' <button class="chip" data-mundo>Desfazer</button>' : ''}${st.mmsg.rest && montLixo ? ' <button class="chip" data-mrest>Recuperar</button>' : ''}</p>` : '';
+  const salvo = montAchar(montAtual), L = montOrd();
+  const lib = `<div class="mlib"><label class="mlab"><span>Meus sistemas <small>(${L.length} ${L.length === 1 ? 'guardado' : 'guardados'} neste navegador)</small></span><select data-mlib aria-label="Abrir um dos meus sistemas">${salvo ? '' : '<option value="" selected>Sistema novo (em branco)</option>'}${L.map(E => `<option value="${esc(E.id)}"${E.id === montAtual ? ' selected' : ''}>${esc(montNome(E))} · ${E.fs.length} ${E.fs.length === 1 ? 'fator' : 'fatores'}</option>`).join('')}</select></label>
+  <div class="chips"><button class="chip" data-mnovo title="Começar outro sistema; o aberto continua guardado">+ Novo</button><button class="chip" data-mdup title="Fazer uma cópia deste sistema">Duplicar</button><button class="chip" data-mapagar title="Apagar este sistema da lista">Apagar</button></div>
+  <p class="note msav">${salvo ? `Salvo automaticamente neste navegador · alterado em ${montData(salvo.alterado)}${salvo.origem === 'link' ? ' · recebido por link' : salvo.origem === 'arquivo' ? ' · aberto de um arquivo' : ''}` : 'Será guardado assim que tiver um nome ou um fator.'}</p></div>`;
   info.innerHTML = back + `<h3><span class="sw mont" style="display:inline-block;vertical-align:-3px;margin-right:8px"></span>Montar um sistema</h3>
+  ${lib}
   <p class="note">O encéfalo começa apagado. Escreva a tarefa e escolha os fatores que ela recruta, <b>clicando nos fatores abaixo ou nos campos do encéfalo</b>: ao passar o mouse, o fator inteiro se destaca; ao clicar, ele acende e entra na triangulação, que vai se acumulando. A montagem é sua: não é um sistema validado pela literatura até ser conferida pelos autores do mapa.</p>
   <div class="mtools" role="toolbar" aria-label="Ferramenta de clique"><span class="mtl">Ferramenta:</span><div class="seg mini">${Object.keys(MTOOL).map(k => `<button data-mtool="${k}" aria-pressed="${(st.mtool || 'esc') === k}" title="${k === 'esc' ? 'Clique põe o fator no sistema, sem etapa, ou tira. Arrastar gira o encéfalo.' : k === 'seq' ? 'Arraste de um fator até outro: o segundo vem logo depois do primeiro. Clique: nova etapa no fim (atalho: Ctrl + clique).' : 'Arraste de um fator até outro: ficam na mesma etapa. Clique: junta o fator à última etapa (atalho: Shift + clique).'}">${MICO[k]}${MTOOL[k]}</button>`).join('')}</div><span class="mundo"><button class="chip" data-mundo title="Desfazer (Ctrl + Z)" ${montHist.length ? '' : 'disabled'}>↶</button><button class="chip" data-mredo title="Refazer (Ctrl + Y ou Ctrl + Shift + Z)" ${montRedo.length ? '' : 'disabled'}>↷</button></span></div>
   <p class="note mhint">Com <b>Consecutivo</b> (seta), arraste no encéfalo de um fator até outro: o segundo passa a vir logo depois do primeiro. Com <b>Simultâneo</b> (laço), arraste de um fator até outro: os dois ficam na mesma etapa. Nessas duas ferramentas, clicar também funciona (etapa nova no fim, ou junto na última), e para girar o encéfalo arraste fora dele ou volte a Pôr ou tirar. <b>Atalhos:</b> Ctrl + clique, consecutivo; Shift + clique, simultâneo; Ctrl + Z desfaz e Ctrl + Y refaz.</p>
@@ -3687,19 +3866,128 @@ function showMont() {
   <h3 style="margin-top:16px">Comparar e reaproveitar</h3>
   ${montCmpHtml()}
   <label class="mlab"><span>Começar a partir de um sistema do mapa</span><select data-mbase><option value="">escolha um sistema…</option>${montRefOpts(null)}</select></label>
-  <h3 style="margin-top:16px">Guardar, compartilhar e enviar</h3>
-  <p class="note">A montagem fica guardada neste navegador até você limpar. O link abre este mesmo sistema no mapa, em qualquer computador. Para propô-lo aos autores, justifique cada elo e envie pelo canal de sugestões.</p>
-  <div class="sugact"><button type="button" class="chip" data-mlink>Copiar link</button><button type="button" class="sugbtn" data-menviar>Enviar como proposta</button><button type="button" class="chip" data-mlimpar>Limpar</button></div>
-  ${st.mlink ? `<input class="mlink" readonly value="${esc(st.mlink)}" aria-label="Link do sistema">` : ''}`;
+  <h3 style="margin-top:16px">Compartilhar e enviar</h3>
+  <p class="note">Seus sistemas são só seus: ficam guardados neste navegador e nada vai para a internet, nem para o site. Só sai daqui o que você compartilhar ou enviar. O <b>link</b> leva o sistema dentro dele e o abre no mapa para quem você o mandar; quem o abre o recebe na própria lista. A <b>proposta</b> vai só para os autores do mapa, que a avaliam antes de incluí-la entre os sistemas descritos.</p>
+  <div class="sugact"><button type="button" class="chip" data-mlink>Copiar link deste sistema</button><button type="button" class="sugbtn" data-menviar>Enviar como proposta</button></div>
+  ${st.mlink ? `<input class="mlink" readonly value="${esc(st.mlink)}" aria-label="Link do sistema">` : ''}
+  <h3 style="margin-top:16px">Arquivo dos seus sistemas</h3>
+  <p class="note">A lista fica neste navegador, neste endereço: o site, o arquivo offline e cada navegador ou computador guardam listas separadas, e limpar os dados de navegação a apaga. Para ter uma cópia de segurança, <b>baixe o arquivo</b> e guarde-o numa pasta; para trazer os sistemas de volta, <b>abra o arquivo</b> aqui (ou arraste-o para este painel). Os sistemas do arquivo se somam aos da lista, sem apagar nenhum.</p>
+  <div class="mfile"><p class="fsub">Baixar</p>
+  <form class="sug prop" onsubmit="return false"><label><span>Proteger seu arquivo com senha <small>(opcional)</small></span><input type="password" id="mSenha" autocomplete="new-password" maxlength="200" value="${esc(montSenha)}" placeholder="sem senha"></label></form>
+  <p class="note">Com senha, o arquivo vai cifrado e só abre com ela, aqui no mapa. Se a senha for esquecida, não há como recuperar os sistemas do arquivo.</p>
+  <div class="sugact"><button type="button" class="sugbtn" data-mbaixar>Baixar meus sistemas (${L.length})</button></div></div>
+  <div class="mfile"><p class="fsub">Abrir</p>
+  <p class="note">Escolha um arquivo baixado antes. Se ele tiver senha, o mapa a pede logo abaixo.</p>
+  <div class="sugact"><button type="button" class="sugbtn" data-marq>Abrir arquivo</button><input type="file" id="mArq" accept=".json,application/json" hidden></div>
+  ${st.mpend ? `<form class="sug prop mpend" onsubmit="return false"><label><span>Senha de ${esc(st.mpend.nome)}${st.mpend.n ? ` (${st.mpend.n} ${st.mpend.n === 1 ? 'sistema' : 'sistemas'})` : ''}</span><input type="password" id="mSenhaAbrir" autocomplete="current-password" placeholder="senha do arquivo"></label><div class="sugact"><button type="button" class="sugbtn" data-mdecif>Abrir</button><button type="button" class="chip" data-mcanc>Cancelar</button></div></form>` : ''}</div>`;
+}
+
+/* ---------- aba Anatomia: lobos, zonas da NPHC (com as regiões de Poliakov), regiões das neurociências e afasias ---------- */
+const ANAT = [
+  { k: 'lob', t: 'Lobos', d: 'Orientação anatômica, por área inteira.', it: [
+    { n: 'Lobo frontal', a: [4, 6, 8, 9, 10, 11, 44, 45, 46, 47] },
+    { n: 'Lobo parietal', a: [3, 1, 2, 5, 7, 39, 40, 43] },
+    { n: 'Lobo temporal', a: [41, 42, 22, 21, 20, 37, 38] },
+    { n: 'Lobo occipital', a: [17, 18, 19] },
+    { n: 'Ínsula', a: [13] },
+    { n: 'Lobo límbico', s: 'giro do cíngulo e giro parahipocampal', a: [23, 24, 25, 31, 32, 33, 29, 30, 27, 28, 34, 35, 36] }] },
+  { k: 'nphc', t: 'Zonas e regiões na NPHC', d: 'Cada zona segue a delimitação funcional de Luria, que é a que interessa à clínica, com as regiões e sub-regiões de Poliakov que a compõem. Quando os dois divergem, a discrepância aparece logo abaixo do nome.', it: [
+    { n: 'Zona nuclear do analisador visual', a: [17, 18, 19], f: 'Campo central (primário) 17; periféricos 18 e 19 (HCF, p. 42; FN, p. 50).' },
+    { n: 'Zona nuclear do analisador auditivo', a: [41, 42, 22], f: 'Campo central 41, no giro de Heschl; periféricos 42 e 22, com o setor auditivo-verbal (Wernicke) no terço posterior do 22 (HCF, p. 42; FN, p. 51).' },
+    { n: 'Zona nuclear do analisador cutâneo-cinestésico', a: [3, 1, 2], f: 'Campo central 3; periféricos 1 e 2 (HCF, p. 42).', disc: 'Luria inclui também o 5 e parte do 40 entre as zonas secundárias deste analisador (FN, p. 53); Poliakov põe o 5 e o 40 nas zonas de sobreposição (HCF, p. 48–50).' },
+    { n: 'Zona motora', a: [4, 6, 8], f: 'O campo motor 4 e os campos pré-motores 6 e 8; com a região frontal propriamente dita, formam a parte do córtex anterior ao sulco central (HCF, p. 51). O 4 é a via de saída da 3ª unidade (FN, p. 61).' },
+    { n: 'Região pré-motora', a: [6, 8], f: 'Áreas 6 e 8 (FN, p. 152).', disc: 'Poliakov trata o 8 como transição entre a região pré-central e a frontal.' },
+    { n: 'Região pré-motora inferior (área de Broca)', a: [44, 45], f: 'Setor inferior da região pré-motora, motor-verbal: sua lesão produz a afasia motora eferente, “a verdadeira afasia de Broca” (HCF, p. 233).', disc: 'Poliakov põe o 45 na transição entre o setor pré-motor e a região frontal.' },
+    { n: 'Zona terciária posterior (região parieto-temporo-occipital)', a: [5, 7, 39, 40, 21, 37], f: 'A zona de sobreposição dos analisadores: para Luria, as áreas 5, 7, 39, 40, 21 e 37 (FN, p. 55); Khomskaya põe 7, 40, 39, 21 e 37 fora das zonas nucleares (p. 48).', disc: 'Em Poliakov, o nome “sub-região temporo-parieto-occipital” (TPO) designa só o 37; a zona inteira reúne as regiões parietais superior e inferior e as sub-regiões temporal média e TPO (HCF, p. 48–50). Na clínica, “região TPO” costuma designar a zona inteira, no sentido de Luria.' },
+    { n: 'Região parietal inferior', s: 'centro da zona terciária posterior', a: [39, 40], f: 'O centro da zona de sobreposição posterior, “embora não haja bases sólidas para a exclusão” do 37 e do 21 (FN, p. 124).' },
+    { n: 'Região frontal propriamente dita (pré-frontal)', s: 'zona terciária anterior', a: [9, 10, 46, 11], f: 'Os campos terciários da região frontal, cerca de um quarto do córtex humano (HCF, p. 55). Luria lista 9, 10, 11 e 46 entre os terciários pré-frontais (Curso de psicologia geral, vol. 1, p. 110).', disc: 'Poliakov põe o 11, com o 47, na superfície basal do lobo frontal, e não na região frontal propriamente dita.' },
+    { n: 'Região mediobasal e límbica', s: 'nível cortical da 1ª unidade', a: [11, 47, 13, 20, 38, 23, 24, 25, 31, 32, 33, 29, 30, 27, 28, 34, 35, 36], f: 'O córtex medial e basal dos lobos frontal e temporal e o córtex límbico, ligados à formação reticular e ao nível de ativação (FN, p. 37–41).', disc: 'Para Luria, o 20 é secundário da 2ª unidade, e o 11 e o 47 são terciários da 3ª, ligados à 1ª; Poliakov os põe na faixa basal, fora da tríade primário-secundário-terciário (veja as fichas dessas áreas).' }] },
+  { k: 'neuro', t: 'Regiões diversas a partir das neurociências', d: 'Nomes usados na neurologia e nas neurociências, em correspondência aproximada, por área inteira de Brodmann: o mapa não separa, por exemplo, a parte medial do 6 (área motora suplementar) da lateral (córtex pré-motor). Não são categorias da NPHC.', it: [
+    { n: 'Córtex motor primário (M1)', a: [4] },
+    { n: 'Córtex pré-motor (CPM) e área motora suplementar (AMS)', a: [6], f: 'O CPM é a parte lateral do 6; a AMS, a parte medial.' },
+    { n: 'Campo ocular frontal (CFO)', a: [8] },
+    { n: 'Área de Broca', a: [44, 45], f: 'Pars opercularis (44) e pars triangularis (45).' },
+    { n: 'Pars opercularis', s: 'giro frontal inferior', a: [44] },
+    { n: 'Pars triangularis', s: 'giro frontal inferior', a: [45] },
+    { n: 'Pars orbitalis', s: 'giro frontal inferior', a: [47] },
+    { n: 'Opérculo frontoparietal (subcentral)', a: [43] },
+    { n: 'Córtex pré-frontal dorsolateral (CPFDL)', a: [9, 46] },
+    { n: 'Córtex frontopolar', a: [10] },
+    { n: 'Córtex orbitofrontal (COF)', a: [11, 47], f: 'O 47 é a parte orbital do giro frontal inferior.' },
+    { n: 'Córtex cingulado anterior (CCA)', a: [24, 32, 33, 25] },
+    { n: 'Córtex cingulado posterior', a: [23, 31] },
+    { n: 'Córtex retroesplenial', a: [29, 30] },
+    { n: 'Córtex somatossensorial primário (S1)', a: [3, 1, 2], f: 'Em sentido estrito, Poliakov e Luria tratam o 3 como o campo central e o 1 e o 2 como periféricos.' },
+    { n: 'Lóbulo parietal superior e pré-cúneo', a: [5, 7], f: 'O pré-cúneo é a parte medial do 7.' },
+    { n: 'Lóbulo parietal inferior (giros supramarginal e angular)', a: [40, 39] },
+    { n: 'Junção temporoparietal (JTP)', a: [39, 40, 22], f: 'Só a parte posterior dessas áreas: não coincide nem com a sub-região TPO de Poliakov (37) nem com a zona terciária posterior de Luria.' },
+    { n: 'Área de Wernicke', a: [22], f: 'O terço posterior do 22.' },
+    { n: 'Córtex auditivo primário (A1)', a: [41] },
+    { n: 'Córtex auditivo secundário', a: [42] },
+    { n: 'Córtex visual primário (V1)', a: [17] },
+    { n: 'Córtex visual extraestriado', a: [18, 19], f: 'V2 a V5, aproximadamente.' },
+    { n: 'Giro fusiforme', a: [37, 20], f: 'A parte ventral do 37 e parte do 20.' },
+    { n: 'Polo temporal', a: [38] },
+    { n: 'Ínsula', a: [13] },
+    { n: 'Córtex entorrinal', a: [28, 34] },
+    { n: 'Córtex perirrinal', a: [35, 36] }] },
+  { k: 'afas', t: 'Afasias da classificação neurológica', d: 'Para fins didáticos, a localização clássica das afasias da neurologia (Wernicke, Lichtheim, escola de Boston), por área inteira e de modo aproximado: as lesões reais raramente respeitam os limites das áreas. Em cada uma, a correspondência com as formas descritas por Luria.', it: [
+    { n: 'Afasia de Broca', a: [44, 45], f: 'Localização clássica: pars opercularis e triangularis; o quadro completo costuma exigir lesões maiores, que alcançam o opérculo, a ínsula e a substância branca.', ln: 'Na NPHC: afasia motora eferente (cinética), que Luria chama de “a verdadeira afasia de Broca” (HCF, p. 233).' },
+    { n: 'Afasia de Wernicke', a: [22], f: 'Localização clássica: terço posterior do giro temporal superior.', ln: 'Na NPHC: afasia sensorial (acústico-gnóstica), por perda do ouvido fonemático (HCF, II.2C; sobre Wernicke, p. 108).' },
+    { n: 'Afasia de condução', a: [40, 41, 42, 13], f: 'Localização clássica: giro supramarginal, córtex auditivo e ínsula, com o fascículo arqueado.', ln: 'Na NPHC: em parte, forma atenuada da afasia acústico-mnéstica (HCF, p. 134); em parte, defeito cinestésico da afasia motora aferente (p. 212, 512–513). Luria nota que a forma “não recebeu confirmação anatômica” (p. 512).' },
+    { n: 'Afasia transcortical motora', a: [6, 8, 9, 46], f: 'Localização clássica: região frontal anterior ou superior à área de Broca, incluindo a área motora suplementar (parte medial do 6).', ln: 'Na NPHC: aproxima-se da afasia dinâmica frontal, em que a repetição e a nomeação se preservam e o enunciado próprio se perde (HCF, p. 237–238).' },
+    { n: 'Afasia transcortical sensitiva', a: [37, 39, 21], f: 'Localização clássica: junção têmporo-occipital e parietal posterior, poupando a área de Wernicke.', ln: 'Na NPHC: a alienação do sentido da palavra, que a literatura antiga chamava de afasia transcortical sensitiva (HCF, p. 126), e a afasia acústico-mnéstica, que outros autores também designaram assim (p. 130).' },
+    { n: 'Afasia transcortical mista', a: [6, 8, 9, 46, 37, 39, 21], f: 'Localização clássica: zonas de fronteira vascular, anteriores e posteriores, que isolam a região perisilviana.', ln: 'Na NPHC: sem forma própria; somaria os quadros dinâmico e acústico-mnéstico ou semântico.' },
+    { n: 'Afasia anômica', a: [39, 37, 21, 20], f: 'Localização clássica: variável; sobretudo giro angular e giros temporais médio e inferior.', ln: 'Na NPHC: a afasia amnésica “pura” ou anomia (HCF, p. 516), que pode vir de fatores diferentes: o acústico-mnéstico (p. 128–131) ou o visual e semântico (p. 178).' },
+    { n: 'Afasia global', a: [44, 45, 6, 22, 41, 42, 40, 13], f: 'Localização clássica: lesão extensa da região perisilviana.', ln: 'Na NPHC: sem forma própria; perda simultânea de vários fatores da linguagem.' }] }];
+/* conjuntos de estruturas profundas com nome clássico */
+const DSG = { estriado: { n: 'Corpo estriado', s: 'núcleo caudado, putâmen e globo pálido', parts: ['caudado', 'putamen', 'palido'],
+  d: 'Nome clássico do conjunto formado pelo núcleo caudado, pelo putâmen e pelo globo pálido, que “compõem um sistema único”: o grupo central do setor subcortical do sistema extrapiramidal, situado na substância branca, no interior da região pré-motora. Segundo os dados atuais, participa não só de funções motoras, mas de uma série de outras funções complexas (Khomskaya, p. 139–140).',
+  pol: 'Distingue a parte jovem, o caudado e o putâmen (o neoestriado), que tem semelhança estrutural com o córtex, da parte antiga, o pálido, que nos vertebrados inferiores sustenta a auto-direção (P71, p. 81, 135).',
+  lur: 'Os gânglios subcorticais dos hemisférios entram nos circuitos extrapiramidais córtex → gânglios → tálamo → córtex (HCF, p. 54–55). Acima do sistema talâmico-estriado se sobrepõem os sistemas do córtex (FN, p. 152), e a alteração patológica do sistema estrio-palidal leva a perturbações grosseiras do tônus, que todo movimento coordenado exige, e ao parkinsonismo (FN, p. 220).' } };
+function showDeepGroup(k) {
+  clearSys(); const G = DSG[k]; if (!G) return;
+  G.parts.forEach(ensureVisible);
+  if (st.cortex === 'op') { st.cortex = 'glass'; syncSeg('#cortex', 'glass'); applyVis(); }
+  const areas = [...new Set(G.parts.flatMap(p => META(p).areas || []))];
+  setSel(areas, G.parts);
+  info.innerHTML = back + `<h3>${esc(G.n)}</h3><p class="note">${esc(GR.nb || 'Núcleos da base')} · ${esc(G.s)}</p>${dchips(G.parts)}
+  <dl class="f"><dt>Em Khomskaya (2003)</dt><dd>${esc(G.d)}</dd><dt>Em Poliakov</dt><dd>${esc(G.pol)}</dd><dt>Em Luria</dt><dd>${esc(G.lur)}</dd><dt>Campos corticais ligados</dt><dd>${bchips(areas)}</dd></dl>
+  <button class="chip" data-focus="putamen" style="margin-top:10px">Aproximar</button>`;
+}
+const anaKey = (g, i) => ANAT[g].k + ':' + i;
+function showAnat(g, i) {
+  clearSys();
+  const G = ANAT[g], R = G.it[i], A = R.a.filter(b => AR[b]);
+  setSel(A); st.anSel = true;
+  if (st.labs) { st.labs = false; $('#bLab').setAttribute('aria-pressed', false); }
+  recolor();
+  /* outras regiões que se sobrepõem a esta, para comparar delimitações */
+  const viz = [];
+  ANAT.forEach((G2, g2) => G2.it.forEach((R2, i2) => { if (g2 === g && i2 === i) return; const c = R2.a.filter(b => A.includes(b)).length; if (c) viz.push({ g2, i2, c, n: R2.n, t: G2.t, m: R2.a.length }); }));
+  const jac = v => v.c / (v.m + A.length - v.c);
+  viz.sort((x, y) => ((ANAT[x.g2].k === 'lob') - (ANAT[y.g2].k === 'lob')) || jac(y) - jac(x));
+  const zonas = [...new Set(A.map(b => AR[b].z))].map(z => ZN[z] ? `<span class="chip"><i style="background:${ZN[z].cor}"></i>${esc(ZN[z].nome)}</span>` : '').join('');
+  info.innerHTML = back + `<h3>${esc(R.n)}</h3><p class="ru">${esc(G.t)}${R.s ? ' · ' + esc(R.s) : ''}</p>
+  ${R.f ? `<p class="note">${esc(R.f)}</p>` : ''}
+  ${R.disc ? `<p class="pre"><b>Discrepância de localização.</b> ${esc(R.disc)}</p>` : ''}
+  ${R.ln ? `<p class="note"><b>${esc(R.ln.split(':')[0])}:</b>${esc(R.ln.slice(R.ln.indexOf(':') + 1))}</p>` : ''}
+  <p class="fsub">Áreas</p>${bchips(A)}
+  ${G.k === 'nphc' ? `<p class="fsub">Regiões e sub-regiões de Poliakov</p><ul class="preg">${[...new Set(A.map(b => AR[b].r))].map(r => `<li>${esc(r)} <span class="note">(${A.filter(b => AR[b].r === r).join(', ')})</span></li>`).join('')}</ul>` : ''}
+  <p class="fsub">Zonas de Poliakov dessas áreas</p><div class="chips">${zonas}</div>
+  ${viz.length ? `<p class="fsub">Compare com</p><div class="legend">${viz.slice(0, 8).map(v => `<button class="lg" data-anr="${v.g2}:${v.i2}"><span class="sw anr"></span><span>${esc(v.n)}<small>${esc(v.t)} · ${v.c} de ${v.m} áreas em comum</small></span></button>`).join('')}</div>` : ''}
+  ${G.k === 'neuro' || G.k === 'afas' ? '<p class="note" style="margin-top:12px">Correspondência aproximada, por área inteira; não é uma categoria da NPHC.</p>' : ''}`;
 }
 
 /* índice das estruturas profundas, na página */
 function fillDeepIdx() {
-  $('#deepIdx').innerHTML = Object.keys(GR).map(g => { const l = deepBases().filter(b => META(b).grp === g); return l.length ? `<div class="dg"><h3>${esc(GR[g])}</h3>${dchips(l)}</div>` : ''; }).join('');
+  $('#deepIdx').innerHTML = Object.keys(GR).map(g => { const l = deepBases().filter(b => META(b).grp === g); return l.length ? `<div class="dg"><h3>${esc(GR[g])}</h3>${g === 'nb' ? `<div class="chips"><button class="chip dgrp" data-dg="estriado" title="Caudado, putâmen e globo pálido juntos"><i></i>Corpo estriado <small>caudado + putâmen + pálido</small></button></div>` : ''}${dchips(l)}</div>` : ''; }).join('');
 }
 $('#khIr').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (st.prop) propSair(); if (b.dataset.d) showDeep(b.dataset.d); else showArea(+b.dataset.a); view.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+$('#mLista').addEventListener('click', e => { const b = e.target.closest('[data-mabrir]'); if (!b || document.getElementById('load')) return; montClick(b, b.dataset, e); view.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+montListaPg();
 $('#bMontPg').addEventListener('click', () => { if (document.getElementById('load')) return; if (st.prop) propSair(); st.mmsg = null; showMont(); view.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
-$('#deepIdx').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (!b) return; if (st.prop) propSair(); showDeep(b.dataset.d); view.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+$('#deepIdx').addEventListener('click', e => { const b = e.target.closest('[data-d], [data-dg]'); if (!b) return; if (st.prop) propSair(); if (b.dataset.dg) showDeepGroup(b.dataset.dg); else showDeep(b.dataset.d); view.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
 
 /* ---------- controles ---------- */
 function syncSeg(sel, v) { for (const b of document.querySelectorAll(sel + ' button')) b.setAttribute('aria-pressed', b.dataset.v === v); if (sel === '#mode') syncLur(v); }
@@ -3927,7 +4215,7 @@ F.addEventListener('submit', async ev => {
 
 /* ---------- versão e aviso de atualização ---------- */
 (() => {
-const V = { versao: '1.1', data: '26/11/2026', site: 'https://gugsphc.github.io/mapa-nphc/' };
+const V = { versao: '1.1.1', data: '30/11/2026', site: 'https://gugsphc.github.io/mapa-nphc/' };
 document.querySelectorAll('.vNum').forEach(e => e.textContent = V.versao);
 document.querySelectorAll('.vData').forEach(e => e.textContent = V.data);
 const maior = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number);
