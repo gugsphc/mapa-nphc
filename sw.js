@@ -1,6 +1,6 @@
 /* Mapa NPHC instalado como aplicativo: busca sempre a versão do site (rede primeiro)
    e guarda uma cópia para funcionar sem internet. */
-const CACHE = 'mapa-nphc-2';
+const CACHE = 'mapa-nphc-3';
 const PAGINA = new URL('./', self.registration.scope).href;
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'])));
