@@ -665,6 +665,8 @@ table.pver .psl{margin:0 0 4px;line-height:1.35}table.pver .pslp{color:var(--mut
 <p>Esta é a versão <b class="vNum"></b>, de <span class="vData"></span>.</p>
 <p class="recarga"><b>Não está vendo as novidades?</b> O navegador pode estar mostrando uma cópia guardada da página. Aperte <kbd>Ctrl</kbd> + <kbd>F5</kbd> (ou <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd>; no Mac, <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd>) para recarregar. No celular, feche a aba e abra o link de novo.</p>
 <dl class="chg">
+<dt>1.2.2 · 11/12/2026</dt>
+<dd>Na aba Áreas e regiões, pela sugestão da revisão técnica, todos os grupos começam fechados, e cada um abre o que quiser. Ao abrir uma aba, uma subaba ou uma ficha, o painel começa do início, e não mais do ponto em que estava a anterior; o “← voltar” continua devolvendo a posição de onde se veio.</dd>
 <dt>1.2.1 · 11/12/2026</dt>
 <dd>O mapa passa a se chamar Mapa de Organização Funcional do Encéfalo na Neuropsicologia Histórico-Cultural. Cada vez que se entra na aba Avaliação, abre uma janela com a nota de responsabilidade ética, científica e profissional, redigida pela revisão técnica (Prof. Dr. Hansel Soto Hernández). A leitura é obrigatória: a janela só fecha pelo botão de ciência, e quem quiser pode marcar para não vê-la de novo naquele navegador. A nota pode ser relida pelo link na entrada da aba e em “Antes de usar”. Ela diz que o mapa é uma ferramenta de apoio acadêmico, científico e profissional, e não um teste, uma bateria validada, um sistema de diagnóstico ou um substituto dos manuais; a situação dos testes deve ser consultada no SATEPSI antes do uso profissional.</dd>
 <dt>1.2 · 11/12/2026</dt>
@@ -4584,7 +4586,7 @@ function showMode() {
           sec.letra === 'P' ? [`<p class="fsub">Sua proposta</p>`, `<button class="lg" data-prop="1" title="Escolher campos e estruturas no modelo e propor um fator"><span class="sw prop"></span><span>${PROP.nome ? esc(PROP.nome) : 'Propor um fator'}<small>${PROP.areas.length + PROP.deep.length ? esc(propResumo()) : 'escolha os campos e as estruturas no modelo e envie a proposta'}</small></span></button>`] : [])));
   } else {
     h = '<h3>Áreas e regiões</h3><p class="note">Áreas de Brodmann em cores arbitrárias; estruturas profundas em cores anatômicas. Os números marcam o centro de cada área.</p><p class="note">Abaixo, as mesmas áreas agrupadas de quatro modos. Clique numa região para acendê-la e compará-la com as outras delimitações: a “TPO”, por exemplo, não tem a mesma extensão em Poliakov, em Luria e nas neurociências.</p>'
-      + ANAT.map((G, g) => `<details class="anat" data-ank="${G.k}"${(st.anOpen || { nphc: true })[G.k] ? ' open' : ''}><summary>${esc(G.t)}<span class="nc">${G.it.filter(R => !R.sub).length}</span></summary><p class="note">${esc(G.d)}</p>${G.dz ? `<p class="note">As regiões mediobasais e marginais, que Poliakov situa fora do esquema tripartite, ficam na aba Zonas, junto com a leitura de Luria.</p><div class="chips" style="margin:-2px 0 10px">${zchip(G.dz).replace('data-z=', 'data-zt=')}</div>` : ''}<div class="legend">${G.it.map((R, i) => R.sub ? `<p class="fsub">${esc(R.sub)}</p>` : `<button class="lg" data-anr="${g}:${i}"${R.zona ? ' title="Abre a ficha na aba Zonas"' : ''}><span class="sw anr${R.disc ? ' disc' : ''}"${R.zona ? ` style="background:${ZN[R.zona].cor}"` : ''}></span><span>${esc(R.n)}<small>${R.zona ? 'ficha da zona de Poliakov · ' : ''}${R.lob ? esc(R.lob) + (R.a.length ? ' · ' : '') : ''}${R.entre ? esc(R.entre) + ' · ' : ''}${R.a.join(', ')}${R.disc ? ' · <b class="dsc">discrepância em Poliakov</b>' : ''}</small></span></button>`).join('')}</div></details>`).join('');
+      + ANAT.map((G, g) => `<details class="anat" data-ank="${G.k}"${(st.anOpen || {})[G.k] ? ' open' : ''}><summary>${esc(G.t)}<span class="nc">${G.it.filter(R => !R.sub).length}</span></summary><p class="note">${esc(G.d)}</p>${G.dz ? `<p class="note">As regiões mediobasais e marginais, que Poliakov situa fora do esquema tripartite, ficam na aba Zonas, junto com a leitura de Luria.</p><div class="chips" style="margin:-2px 0 10px">${zchip(G.dz).replace('data-z=', 'data-zt=')}</div>` : ''}<div class="legend">${G.it.map((R, i) => R.sub ? `<p class="fsub">${esc(R.sub)}</p>` : `<button class="lg" data-anr="${g}:${i}"${R.zona ? ' title="Abre a ficha na aba Zonas"' : ''}><span class="sw anr${R.disc ? ' disc' : ''}"${R.zona ? ` style="background:${ZN[R.zona].cor}"` : ''}></span><span>${esc(R.n)}<small>${R.zona ? 'ficha da zona de Poliakov · ' : ''}${R.lob ? esc(R.lob) + (R.a.length ? ' · ' : '') : ''}${R.entre ? esc(R.entre) + ' · ' : ''}${R.a.join(', ')}${R.disc ? ' · <b class="dsc">discrepância em Poliakov</b>' : ''}</small></span></button>`).join('')}</div></details>`).join('');
   }
   info.innerHTML = h + `<div class="legend">${items.join('')}</div>` +
     `<p class="note" style="margin-top:14px">Arraste para girar, use a roda ou a pinça para aproximar. <b>Inflar</b> abre os sulcos do córtex. Com um só hemisfério, as estruturas medianas aparecem em corte sagital.</p>`;
@@ -4741,6 +4743,12 @@ function nrespAbrir(forcar) {
   const c = d.querySelector('.nrb'); c.scrollTop = 0; try { c.focus({ preventScroll: true }); } catch (e) {}
 }
 document.addEventListener('click', e => { if (e.target.closest('[data-nresp]')) nrespAbrir(true); });
+/* abrir aba, subaba ou ficha: o painel começa do início. No computador, o painel rola por dentro;
+   no celular, ele não rola sozinho, e a página sobe até o começo dele, se ele tiver ficado para cima da tela */
+function infoTopo() {
+  info.scrollTop = 0;
+  if (matchMedia('(max-width: 900px)').matches) { const t = info.getBoundingClientRect().top; if (t < 0) scrollBy(0, t); }
+}
 function avGate(f) {
   AVPEND = f || null; clearSys(); setSel([]);
   info.innerHTML = `<h3>Guia para a construção do raciocínio clínico na NPHC</h3>
@@ -5124,7 +5132,7 @@ function protPdf() {
   setTimeout(() => { try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) { protMsg('Não foi possível abrir a impressão neste navegador.'); } }, 350);
 }
 function protMsg(t, ok) { const m = $('#pMsg'); if (m) { m.textContent = t; m.className = 'note ' + (ok ? 'ok' : 'err'); } }
-function protRedesenhar(topo) { const sc = info.scrollTop; st.avTab = 'prot'; if (st.mode !== 'aval') setMode('aval'); else showMode(); info.scrollTop = topo ? 0 : sc; }
+function protRedesenhar(topo) { const sc = info.scrollTop; st.avTab = 'prot'; if (st.mode !== 'aval') setMode('aval'); else showMode(); if (topo) infoTopo(); else info.scrollTop = sc; }
 const protNovo = () => { PROT.pv = PROT.ts = null; };
 function avClick(t, d) {
   const tg = (L, v) => { const i = L.indexOf(v); if (i < 0) L.push(v); else L.splice(i, 1); };
@@ -5136,12 +5144,12 @@ function avClick(t, d) {
     if (!ok) return err('Marque a declaração.');
     AVDECL = { q: q.value, crp: c, data: new Date().toLocaleDateString('pt-BR') }; AVOK = true;
     try { localStorage.setItem(AVACK, JSON.stringify(AVDECL)); } catch (e) { }
-    const f = AVPEND; AVPEND = null; if (f) f(); else showMode(); return true; }
-  if ('avsair' in d) { try { localStorage.removeItem(AVACK); } catch (e) { } AVOK = false; AVDECL = null; showMode(); return true; }
+    const f = AVPEND; AVPEND = null; if (f) f(); else { showMode(); infoTopo(); } return true; }
+  if ('avsair' in d) { try { localStorage.removeItem(AVACK); } catch (e) { } AVOK = false; AVDECL = null; showMode(); infoTopo(); return true; }
   if (d.sis) { showSisAval(d.sis); return true; }
   if ('tsfx' in d) { TSF.x = d.tsfx; const sc = info.scrollTop; showMode(); info.scrollTop = sc; return true; }
   if ('pidade' in d) { PROT.idade = d.pidade; protNovo(); protRedesenhar(); return true; }
-  if (d.avt) { st.avTab = d.avt; showMode(); return true; }
+  if (d.avt) { st.avTab = d.avt; showMode(); infoTopo(); return true; }
   if (d.pv) { showProva(d.pv); return true; }
   if (d.bt) { showBateria(d.bt); return true; }
   if (d.ts) { showTeste(d.ts); return true; }
@@ -5363,7 +5371,7 @@ function showDeep(base) {
   ${Object.entries(DSG).filter(([k, G]) => G.parts.includes(base)).map(([k, G]) => `<p class="note" style="margin-top:10px">Faz parte do <button class="chip" data-dg="${k}">${esc(G.n.toLowerCase())}</button>, com ${G.parts.filter(p => p !== base).map(p => esc(META(p).n.toLowerCase())).join(' e ')}.</p>`).join('')}
   <button class="chip" data-focus="${base}" style="margin-top:10px">Aproximar</button>`;
 }
-info.addEventListener('toggle', e => { if (!e.target.matches) return; if (e.target.matches('details.anat')) { st.anOpen = Object.assign({ nphc: true }, st.anOpen); st.anOpen[e.target.dataset.ank] = e.target.open; return; } if (e.target.matches('details.mj')) st.mjOpen = e.target.open; else if (e.target.matches('details.nsys')) st.notasSys = e.target.open; else if (e.target.matches('details.nalfa')) st.notasAlfa = e.target.open; else if (e.target.matches('details.notas') && !e.target.matches('details.naj, details.nfm')) st.notas = e.target.open; }, true);
+info.addEventListener('toggle', e => { if (!e.target.matches) return; if (e.target.matches('details.anat')) { st.anOpen = Object.assign({}, st.anOpen); st.anOpen[e.target.dataset.ank] = e.target.open; return; } if (e.target.matches('details.mj')) st.mjOpen = e.target.open; else if (e.target.matches('details.nsys')) st.notasSys = e.target.open; else if (e.target.matches('details.nalfa')) st.notasAlfa = e.target.open; else if (e.target.matches('details.notas') && !e.target.matches('details.naj, details.nfm')) st.notas = e.target.open; }, true);
 info.addEventListener('input', e => { if (!st.mont) return; const t = e.target;
   if (t.id === 'mTarefa') { MONT.tarefa = t.value; montSalvar(); clearTimeout(montTimer); montTimer = setTimeout(drawSys, 300); }
   else if (t.id === 'mDesc') { MONT.desc = t.value; montSalvar(); }
@@ -6101,11 +6109,11 @@ function syncGroups() { for (const c of document.querySelectorAll('#groups input
 function setMode(v) {
   if (st.prop) propSair();
   lurMenu(false);
-  if (v === 'grad') { clearSys(); gtabOn(); recolor(); showMode(); return; }
+  if (v === 'grad') { clearSys(); gtabOn(); recolor(); showMode(); infoTopo(); return; }
   st.mode = v; syncSeg('#mode', st.mode);
   if (st.mode === 'brod') { if (st.labsPrev === null) st.labsPrev = st.labs; st.labs = true; } else if (st.labsPrev !== null) { st.labs = st.labsPrev; st.labsPrev = null; }
   $('#bLab').setAttribute('aria-pressed', st.labs);
-  recolor(); showMode();
+  recolor(); showMode(); infoTopo();
 }
 /* na aba dos gradientes, “Colorir o córtex por” só muda a cor, sem sair da aba nem da seleção */
 function setGcol(v) {
@@ -6349,7 +6357,8 @@ function vista(nome, fn) {
     try {
       const mesmo = NAV.cur && NAV.cur.nome === nome && JSON.stringify(NAV.cur.args) === JSON.stringify(args);
       if (!NAV.voltando && NAV.cur && !mesmo) { NAV.cur.snap = { v: st.var ? { ...st.var } : null, sc: info.scrollTop }; NAV.h.push(NAV.cur); if (NAV.h.length > 40) NAV.h.shift(); }
-      NAV.voltando = false;
+      const volta = NAV.voltando; NAV.voltando = false;
+      if (!mesmo && !volta) infoTopo();   /* antes de desenhar: se a ficha rolar a página até o modelo, isso prevalece */
       const r = fn.apply(this, args);
       NAV.cur = { nome, w, args, t: ((info.querySelector('h3') || {}).textContent || '').trim() };
       navRotulo(); return r;
@@ -6365,7 +6374,7 @@ function navRotulo() {
 }
 function navVoltar() {
   const p = NAV.h.pop();
-  if (!p) { showMode(); return; }
+  if (!p) { showMode(); infoTopo(); return; }
   if (p.snap) st.var = p.snap.v;
   NAV.voltando = true; NAV.cur = null;
   p.w(...p.args);
@@ -6417,7 +6426,7 @@ F.addEventListener('submit', async ev => {
 
 /* ---------- versão e aviso de atualização ---------- */
 (() => {
-const V = { versao: '1.2.1', data: '11/12/2026', site: 'https://gugsphc.github.io/mapa-nphc/' };
+const V = { versao: '1.2.2', data: '11/12/2026', site: 'https://gugsphc.github.io/mapa-nphc/' };
 document.querySelectorAll('.vNum').forEach(e => e.textContent = V.versao);
 document.querySelectorAll('.vData').forEach(e => e.textContent = V.data);
 const maior = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number);
