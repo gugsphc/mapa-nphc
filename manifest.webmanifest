@@ -1,7 +1,7 @@
 {
   "name": "Mapa NPHC",
   "short_name": "Mapa NPHC",
-  "description": "Modelos de organização funcional do encéfalo na Neuropsicologia Histórico-Cultural: Poliakov, Luria, Brodmann e Goldberg.",
+  "description": "Mapa de Organização Funcional do Encéfalo na Neuropsicologia Histórico-Cultural: Poliakov, Luria, Brodmann e Goldberg.",
   "lang": "pt-BR",
   "id": "./",
   "start_url": "./",
