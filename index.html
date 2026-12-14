@@ -695,6 +695,8 @@ table.pver .psl{margin:0 0 4px;line-height:1.35}table.pver .pslp{color:var(--mut
 <p>Esta é a versão <b class="vNum"></b>, de <span class="vData"></span>.</p>
 <p class="recarga"><b>Não está vendo as novidades?</b> O navegador pode estar mostrando uma cópia guardada da página. Aperte <kbd>Ctrl</kbd> + <kbd>F5</kbd> (ou <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd>; no Mac, <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd>) para recarregar. No celular, feche a aba e abra o link de novo.</p>
 <dl class="chg">
+<dt>1.2.5 · 14/12/2026</dt>
+<dd>A aba Provas lurianas foi reorganizada como a de Testes padronizados: os onze grupos da parte III do HCF começam fechados, com a contagem ao lado e as páginas do HCF e de Luria (1999) dentro de cada um, e se abrem um a um ou todos de uma vez; um campo filtra a lista pelo nome da prova, pelo grupo ou pelo fator; o filtro de formato fica recolhido; as notas sobre os fatores de fundo e sobre as etiquetas de formato ficam em quadros que se abrem, como a da ajuda por etapas.</dd>
 <dt>1.2.4 · 14/12/2026</dt>
 <dd>A aba Testes padronizados foi reorganizada para a lista que cresceu: duas seções, testes de desempenho, com a leitura do mapa dos fatores, e escalas, questionários e entrevistas; os grupos começam fechados, com a contagem ao lado, e se abrem um a um ou todos de uma vez; WAIS-III, WISC-IV e WASI ficam juntos em Escalas Wechsler; um campo filtra a lista pelo nome, pela sigla ou pelo construto, e os filtros de aplicação, situação no SATEPSI e formato ficam recolhidos. Entram 30 instrumentos do material da formação em avaliação (Turma III), da avaliação on-line e do laboratório TEA-MACK. Com a leitura do mapa: o Teste Hayling; as tarefas de linguagem oral e consciência fonológica TIN, TDF, TRPP, PCFO e PCFF, o TCCAL e o PROLEC-SE-R; o Teste dos Olhos (RMET), as Strange Stories e o IAHNI; o WMT-2, o TRI e o TRL; e a bateria Atenção On-line (AOL). Só descritos, por serem escalas, questionários ou entrevistas: BRIEF-2, SNAP-IV, Escala de Brown, DCDQ-Brasil, Denver II, EBADEP-ID, HAD, BDI-II, IPHEXA, M-CHAT-R/F, ADOS-2, ADI-R, CARS, ICA e ASQ. Pela sugestão da revisão técnica, cada subteste das escalas Wechsler passa a citar a fonte publicada que descreve a sua tarefa (Weiss et al., 2008; Weiss et al., 2006, e Holdnack e Weiss, 2006; Lezak et al., 2012, para Arranjo de Figuras e Armar Objetos); no WAIS-III e na WASI, a ficha avisa quando a tarefa é a mesma do WISC-IV. Pela sugestão da revisão técnica, o menu Estruturas e a seção Estruturas profundas se organizam pelas divisões do encéfalo: telencéfalo, com o córtex cerebral (os lobos), os núcleos da base, o hipocampo e a amígdala e as comissuras; diencéfalo, com tálamo, epitálamo, subtálamo e hipotálamo; tronco encefálico; cerebelo; ventrículos. Entram a habênula e a glândula pineal, em volumes esquemáticos, e o diencéfalo e o telencéfalo ganham uma ficha que acende as suas estruturas. O modelo volta a girar nas vistas superior e inferior, que travavam ao abrir a localização e a comunicação inter-hemisféricas. No iPhone e no iPad, esta página explica a instalação pelo Safari. Uma revisão ortográfica do mapa inteiro acerta grafias pelo Acordo Ortográfico, como autorregulação, autocontrole e autodireção (a tríade de Poliakov), para-hipocampal, perissilviana, inferomedial e corticossubcorticais, e uniformiza apractagnosia.</dd>
 <dt>1.2.3 · 11/12/2026</dt>
@@ -4906,6 +4908,22 @@ function tsBusca() {
   const N = $('#tsN'); if (N) N.textContent = `${n} de ${Object.keys(TESTES).length} testes e escalas.`;
   const V = $('#tsVazio'); if (V) V.hidden = !!n || !q;
 }
+/* aba Provas lurianas: grupos da parte III do HCF que se abrem um a um, busca local e filtro de formato recolhido */
+const PVQ = { q: '' };
+const pvFiltroAtivo = () => !!(PVF.f || PVQ.q.trim());
+const pvAberto = g => !!(st.pvOpen || {})[g] || pvFiltroAtivo();
+const pvLinha = p => `<button class="lg" data-pv="${p}" data-q="${esc(tsNorm([PROVAS[p].n, (AVG.find(G => G.k === PROVAS[p].g) || {}).t, ...pvFat(p).map(f => fcurto(f) + ' ' + FAT[f].nome)].join(' ')))}"><span class="sw" style="background:${swF(pvFat(p))}"></span><span>${esc(PROVAS[p].n)}${fmTags(PFMT[p])}<small>${pvFat(p).map(fcurto).map(esc).join(' · ')}</small></span></button>`;
+const pvGrupoHtml = (G, vis) => { const L = vis.filter(p => PROVAS[p].g === G.k);
+  return `<details class="tsg pvg" data-pvg="${G.k}"${pvAberto(G.k) ? ' open' : ''}><summary>${esc(G.t)}<span class="nc">${L.length}</span></summary><p class="note">${esc(G.ref)}</p><div class="legend pvl">${L.map(pvLinha).join('')}</div></details>`; };
+function pvBusca() {
+  const q = tsNorm(PVQ.q).trim(), ws = q.split(/\s+/).filter(Boolean); let n = 0;
+  info.querySelectorAll('.pvl button.lg[data-pv]').forEach(b => { const ok = ws.every(w => b.dataset.q.includes(w)); b.hidden = !ok; if (ok) n++; });
+  info.querySelectorAll('details.pvg').forEach(d => { const c = [...d.querySelectorAll('button.lg[data-pv]')].filter(b => !b.hidden).length; d.hidden = !c;
+    const nc = d.querySelector(':scope>summary>.nc'); if (nc) nc.textContent = c;
+    if (q) { if (c) { d.dataset.auto = '1'; d.open = true; } } else if (d.dataset.auto) { delete d.dataset.auto; d.open = pvAberto(d.dataset.pvg); } });
+  const N = $('#pvN'); if (N) N.textContent = `${n} de ${Object.keys(PROVAS).length} provas.`;
+  const V = $('#pvVazio'); if (V) V.hidden = !!n || !q;
+}
 const btchip = b => `<button class="chip" data-bt="${b}">${esc(BAT[b].n)}</button>`;
 const syschips = L => `<div class="chips">${L.map(s => `<button class="chip" data-s="${s}">${esc(SYS[s].nome)}</button>`).join('')}</div>`;
 const swF = fs => { fs = [...new Set(fs)]; return fs.length ? `conic-gradient(${fs.map((f, i) => `${fcor(f)} ${i / fs.length * 100}% ${(i + 1) / fs.length * 100}%`).join(',')})` : 'var(--line)'; };
@@ -5028,12 +5046,16 @@ function showAval() {
   <input id="avQ" class="ptxtin avq" type="search" placeholder="Buscar prova, teste, queixa, sistema, bateria ou fator" value="${esc(AVQ.q)}" aria-label="Buscar na avaliação"><div id="avQR">${avBuscaHtml()}</div>
   <div class="avtabs" role="tablist">${AVT.map(([k, n]) => `<button class="chip" role="tab" data-avt="${k}" aria-pressed="${k === tab}">${n}</button>`).join('')}</div>`;
   if (tab === 'prov') {
-    h += `<p class="note">Na ordem da parte III do HCF. Cada prova examina mais de um fator, e os tipos de erro, pela sua coerência interna, mostram qual deles caiu: o mesmo resultado ruim pode ter causas diferentes (HCF, p. 420). Clique numa prova para ver os erros típicos de cada fator, a ajuda por etapas e os fatores acesos no modelo.</p>
-    <p class="note">Além dos fatores que a prova examina, há os de fundo, que a sustentam do começo ao fim. A ativação e a programação e controle estão em todas, porque mesmo quando o modelo é dado há uma correção final; a gnose visual entra sempre que há algo a ver (o modelo, o gesto, a figura, o texto), menos nas provas de tato e cinestesia e de sons não verbais; o ouvido fonemático, quando o material ou a resposta são falados e, nas demais, porque é preciso ouvir a instrução. No modelo, os fatores de fundo acendem num tom mais claro. É uma proposta da revisão técnica.</p>
+    const vis = Object.keys(PROVAS).filter(p => !PVF.f || (PFMT[p] || []).includes(PVF.f));
+    h += `<p class="pre">Na ordem da parte III do HCF. Cada prova examina mais de um fator, e os tipos de erro, pela sua coerência interna, mostram qual deles caiu: o mesmo resultado ruim pode ter causas diferentes (HCF, p. 420). Clique numa prova para ver os erros típicos de cada fator, a ajuda por etapas e os fatores acesos no modelo.</p>
+    <details class="notas npvf"${st.notasPvf ? ' open' : ''}><summary><span class="ni">i</span>Fatores de fundo</summary><div class="nb"><p class="note">Além dos fatores que a prova examina, há os de fundo, que a sustentam do começo ao fim. A ativação e a programação e controle estão em todas, porque mesmo quando o modelo é dado há uma correção final; a gnose visual entra sempre que há algo a ver (o modelo, o gesto, a figura, o texto), menos nas provas de tato e cinestesia e de sons não verbais; o ouvido fonemático, quando o material ou a resposta são falados e, nas demais, porque é preciso ouvir a instrução. No modelo, os fatores de fundo acendem num tom mais claro. É uma proposta da revisão técnica.</p></div></details>
     <details class="notas naj"${st.notasAj ? ' open' : ''}><summary><span class="ni">i</span>Ajuda por etapas (Galperin)</summary><div class="nb">${AJTXT.map(x => `<p class="note">${esc(x)}</p>`).join('')}<dl class="f paj">${AJORD.map(l => `<dt>${esc(AJN[l].n)}</dt><dd>${esc(AJN[l].d)}</dd>`).join('')}</dl><p class="note">A ajuda fica aberta: quem examina pode criar outras, conforme o que a criança ou o adulto precisa.</p></div></details>
-    <p class="note">Cada prova traz etiquetas do formato da tarefa, isto é, o que ela pede do avaliando: ouvir e falar, lidar com figuras sem depender da língua, ler, escrever, desenhar, manipular objetos, fazer gestos, perceber pelo tato ou por sons que não são fala, ou ser observado em ações comuns. Nas provas de movimento, Luria usa dois modos: copiar o movimento mostrado, que quase dispensa a comunicação falada, e converter uma instrução falada em ato motor (HCF, p. 415 e 428). A prova que tem os dois modos leva também a etiqueta verbal oral, e comparar os dois ajuda a separar os fatores: nas posições dos dedos, a ordem falada tira do movimento o apoio visual e mostra melhor a natureza da falha (HCF, p. 418); no teste de Head, a mesma posição pedida em palavras muda o sentido do resultado (HCF, p. 419).</p>
-    ${fmFiltro(PFMT, PVF.f, 'pvff')}${fmLegenda(PFMT, 'a prova')}
-    ${(() => { const vis = Object.keys(PROVAS).filter(p => !PVF.f || (PFMT[p] || []).includes(PVF.f)); return `<p class="note">${vis.length} de ${Object.keys(PROVAS).length} provas.</p><div class="legend">${AVG.filter(G => vis.some(p => PROVAS[p].g === G.k)).map(G => `<p class="fsub" title="${esc(G.ref)}">${esc(G.t)}</p>` + vis.filter(p => PROVAS[p].g === G.k).map(p => `<button class="lg" data-pv="${p}"><span class="sw" style="background:${swF(pvFat(p))}"></span><span>${esc(PROVAS[p].n)}${fmTags(PFMT[p])}<small>${pvFat(p).map(fcurto).map(esc).join(' · ')}</small></span></button>`).join('')).join('')}</div>`; })()}`;
+    <details class="notas npvet"${st.notasPvet ? ' open' : ''}><summary><span class="ni">i</span>O que dizem as etiquetas</summary><div class="nb"><p class="note">Cada prova traz etiquetas do formato da tarefa, isto é, o que ela pede do avaliando: ouvir e falar, lidar com figuras sem depender da língua, ler, escrever, desenhar, manipular objetos, fazer gestos, perceber pelo tato ou por sons que não são fala, ou ser observado em ações comuns. Nas provas de movimento, Luria usa dois modos: copiar o movimento mostrado, que quase dispensa a comunicação falada, e converter uma instrução falada em ato motor (HCF, p. 415 e 428). A prova que tem os dois modos leva também a etiqueta verbal oral, e comparar os dois ajuda a separar os fatores: nas posições dos dedos, a ordem falada tira do movimento o apoio visual e mostra melhor a natureza da falha (HCF, p. 418); no teste de Head, a mesma posição pedida em palavras muda o sentido do resultado (HCF, p. 419).</p></div></details>
+    <input id="pvQ" class="ptxtin avq" type="search" placeholder="Filtrar por nome da prova, grupo ou fator" value="${esc(PVQ.q)}" aria-label="Filtrar a lista de provas">
+    <details class="tsfil pvfil"${st.pvFil || PVF.f ? ' open' : ''}><summary>Filtrar pelo formato da tarefa${PVF.f ? ' <span class="nc">1 ativo</span>' : ''}</summary>${fmFiltro(PFMT, PVF.f, 'pvff')}${fmLegenda(PFMT, 'a prova')}</details>
+    <p class="note tsnl"><span id="pvN">${vis.length} de ${Object.keys(PROVAS).length} provas.</span> <button class="lnk" data-pvall="1">Abrir todos os grupos</button> · <button class="lnk" data-pvall="0">Fechar todos</button></p>
+    ${vis.length ? AVG.filter(G => vis.some(p => PROVAS[p].g === G.k)).map(G => pvGrupoHtml(G, vis)).join('') : '<p class="note">Nenhuma prova com esse formato.</p>'}
+    <p class="note" id="pvVazio" hidden>Nenhuma prova com esse nome na lista filtrada.</p>`;
   } else if (tab === 'bat') {
     h += `<p class="note">Cada bateria aparece pelas provas do mapa que contém; a cobertura de cada fator e as lacunas saem daí. Clique numa bateria para ver a cobertura no modelo.</p>
     <div class="legend">${BORD.map(b => { const c = batFat(b), n = AVF.filter(f => c[f]).length; return `<button class="lg" data-bt="${b}"><span class="sw" style="background:${swF(AVF.filter(f => c[f]))}"></span><span>${esc(BAT[b].n)}${BAT[b].incompleta ? ' *' : ''}<small>${esc(BAT[b].sub)} · ${BAT[b].pv.length} provas · ${n} de ${AVF.length} fatores</small></span></button>`; }).join('')}</div>
@@ -5073,6 +5095,7 @@ function showAval() {
   if (AVDECL) h += `<p class="note avdecl">Acesso declarado neste navegador: ${AVDECL.q === 'sup' ? 'com o acompanhamento do CRP ' : 'CRP '}${esc(AVDECL.crp || '')}. <button class="lnk" data-avsair>Apagar a declaração</button></p>`;
   info.innerHTML = h;
   if (tab === 'test') tsBusca();
+  if (tab === 'prov') pvBusca();
   if (tab === 'prot') avAcender(protAtivos());
 }
 function showProva(p) {
@@ -5400,6 +5423,8 @@ function avClick(t, d) {
   if (d.sis) { showSisAval(d.sis); return true; }
   if ('tsall' in d) { const ab = d.tsall === '1', o = {}; if (ab) TGR.forEach(g => { o[g] = true; if (g.includes(' · ')) o[g.split(' · ')[0]] = true; }); st.tsOpen = o;
     info.querySelectorAll('details.tsg').forEach(x => { delete x.dataset.auto; x.open = ab; }); return true; }
+  if ('pvall' in d) { const ab = d.pvall === '1', o = {}; if (ab) AVG.forEach(G => { o[G.k] = true; }); st.pvOpen = o;
+    info.querySelectorAll('details.pvg').forEach(x => { delete x.dataset.auto; x.open = ab; }); return true; }
   if ('tsfx' in d) { TSF.x = d.tsfx; const sc = info.scrollTop; showMode(); info.scrollTop = sc; return true; }
   if ('pidade' in d) { PROT.idade = d.pidade; protNovo(); protRedesenhar(); return true; }
   if (d.avt) { st.avTab = d.avt; showMode(); infoTopo(); return true; }
@@ -5441,7 +5466,7 @@ function protAbrir(i) { const P = protLer()[i]; if (!P) return; PROT = Object.as
 /* sem diálogos do navegador: a exclusão pede um segundo clique no mesmo botão */
 let delPend = null;
 function confirmDel(nome) { if (delPend === nome) { delPend = null; return true; } delPend = nome; protMsg(`Clique de novo em “excluir” para apagar “${nome || 'sem nome'}”.`); setTimeout(() => { if (delPend === nome) delPend = null; }, 6000); return false; }
-info.addEventListener('input', e => { const t = e.target; if (t.id === 'avQ') { AVQ.q = t.value; const r = $('#avQR'); if (r) r.innerHTML = avBuscaHtml(); return; } if (t.id === 'tsQ') { TSQ.q = t.value; tsBusca(); return; } if (t.id === 'pNome') PROT.nome = t.value; else if (t.id === 'pLivre') { PROT.livre = t.value; const s = $('#pSug'); if (s) s.innerHTML = protSugHtml(); } });
+info.addEventListener('input', e => { const t = e.target; if (t.id === 'avQ') { AVQ.q = t.value; const r = $('#avQR'); if (r) r.innerHTML = avBuscaHtml(); return; } if (t.id === 'tsQ') { TSQ.q = t.value; tsBusca(); return; } if (t.id === 'pvQ') { PVQ.q = t.value; pvBusca(); return; } if (t.id === 'pNome') PROT.nome = t.value; else if (t.id === 'pLivre') { PROT.livre = t.value; const s = $('#pSug'); if (s) s.innerHTML = protSugHtml(); } });
 info.addEventListener('change', e => {
   const t = e.target, d = t.dataset; if (st.mode !== 'aval' || st.avTab !== 'prot') return;
   const tg = (L, v, on) => { const i = L.indexOf(v); if (on && i < 0) L.push(v); if (!on && i >= 0) L.splice(i, 1); };
@@ -5464,6 +5489,10 @@ info.addEventListener('toggle', e => { const d = e.target; if (!d.matches) retur
   else if (d.matches('details.nav0')) st.notasAv = d.open;
   else if (d.matches('details.nfm')) st.notasFm = d.open;
   else if (d.matches('details.ntset')) st.notasTs = d.open;
+  else if (d.matches('details.npvf')) st.notasPvf = d.open;
+  else if (d.matches('details.npvet')) st.notasPvet = d.open;
+  else if (d.matches('details.pvfil')) { if (!PVF.f) st.pvFil = d.open; }
+  else if (d.matches('details.pvg')) { if (!pvFiltroAtivo() && !d.dataset.auto) { st.pvOpen = Object.assign({}, st.pvOpen); st.pvOpen[d.dataset.pvg] = d.open; } }
   else if (d.matches('details.tsfil')) { if (!['a', 's', 'f'].some(k => TSF[k])) st.tsFil = d.open; }
   else if (d.matches('details.tsg')) { if (!tsFiltroAtivo() && !d.dataset.auto) { st.tsOpen = Object.assign({}, st.tsOpen); st.tsOpen[d.dataset.tsg] = d.open; } } }, true);
 function showFactor(f) {
@@ -5628,7 +5657,7 @@ function showDeep(base) {
   ${Object.entries(DSG).filter(([k, G]) => dsgParts(G).includes(base)).map(([k, G]) => `<p class="note" style="margin-top:10px">Faz parte do <button class="chip" data-dg="${k}">${esc(G.n.toLowerCase())}</button>${G.parts ? `, com ${G.parts.filter(p => p !== base).map(p => esc(META(p).n.toLowerCase())).join(' e ')}` : ''}.</p>`).join('')}
   <button class="chip" data-focus="${base}" style="margin-top:10px">Aproximar</button>`;
 }
-info.addEventListener('toggle', e => { if (!e.target.matches) return; if (e.target.matches('details.anat')) { st.anOpen = Object.assign({}, st.anOpen); st.anOpen[e.target.dataset.ank] = e.target.open; return; } if (e.target.matches('details.mj')) st.mjOpen = e.target.open; else if (e.target.matches('details.nsys')) st.notasSys = e.target.open; else if (e.target.matches('details.nalfa')) st.notasAlfa = e.target.open; else if (e.target.matches('details.notas') && !e.target.matches('details.naj, details.nfm, details.ntset')) st.notas = e.target.open; }, true);
+info.addEventListener('toggle', e => { if (!e.target.matches) return; if (e.target.matches('details.anat')) { st.anOpen = Object.assign({}, st.anOpen); st.anOpen[e.target.dataset.ank] = e.target.open; return; } if (e.target.matches('details.mj')) st.mjOpen = e.target.open; else if (e.target.matches('details.nsys')) st.notasSys = e.target.open; else if (e.target.matches('details.nalfa')) st.notasAlfa = e.target.open; else if (e.target.matches('details.notas') && !e.target.matches('details.naj, details.nfm, details.ntset, details.npvf, details.npvet')) st.notas = e.target.open; }, true);
 info.addEventListener('input', e => { if (!st.mont) return; const t = e.target;
   if (t.id === 'mTarefa') { MONT.tarefa = t.value; montSalvar(); clearTimeout(montTimer); montTimer = setTimeout(drawSys, 300); }
   else if (t.id === 'mDesc') { MONT.desc = t.value; montSalvar(); }
@@ -6709,7 +6738,7 @@ F.addEventListener('submit', async ev => {
 
 /* ---------- versão e aviso de atualização ---------- */
 (() => {
-const V = { versao: '1.2.4', data: '14/12/2026', site: 'https://gugsphc.github.io/mapa-nphc/' };
+const V = { versao: '1.2.5', data: '14/12/2026', site: 'https://gugsphc.github.io/mapa-nphc/' };
 document.querySelectorAll('.vNum').forEach(e => e.textContent = V.versao);
 document.querySelectorAll('.vData').forEach(e => e.textContent = V.data);
 const maior = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number);
